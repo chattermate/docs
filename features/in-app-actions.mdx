@@ -68,6 +68,7 @@ Open **AI Agents → your agent → Actions** and click **New action**.
 | **What it does** | Read by the AI to decide when to use the action. Say when to use it and when not to. |
 | **Arguments** | A JSON Schema object. Arguments are validated against it before your code runs. |
 | **Asks the user first** | `Never asks`, `Always asks` or `Asks if overwriting` (see [Confirm cards](#confirm-cards)). |
+| **Confirm text** | Optional text on the confirm card, above its buttons, for actions that ask first (see [Your own text on the card](#your-own-text-on-the-card)). |
 | **Timeout** | How many seconds your handler has. The default is 20 and the most is 120. |
 | **Only opens a form** | For sensitive data. The action opens your own form and never takes IDs, bank or health details as arguments. |
 
@@ -182,6 +183,20 @@ After an action runs, a short line records it in the chat:
 overwriting* for settings and imports. Use *Always asks* for anything that sends, pays or
 deletes.
 
+### Your own text on the card
+
+For an action that asks first, **Confirm text** adds a line of your own to the card, above its
+buttons. Use it for what the user agrees to by tapping, for example:
+
+```md
+I have read and accept the [terms](https://example.com/terms) & [privacy policy](https://example.com/privacy).
+```
+
+- Up to 500 characters of plain text with Markdown links. HTML isn't allowed.
+- Links must start with `http://` or `https://`. They open in a new tab, never inside the chat.
+- The field only shows for *Always asks* and *Asks if overwriting*. An action that never asks
+  has no card, so it keeps no text.
+
 ## Tell the agent what's on screen
 
 `setContext` passes page state the agent can use, such as the plan the user is on or the screen
@@ -203,8 +218,35 @@ ChatterMate.setContext({ plan: 'free', step: 'billing', invoices_sent: 0 })
 | --- | --- |
 | `ChatterMate.prompt({ message, suggestions, open })` | Shows a message from your app, with optional reply buttons. With `open: true` it also opens the chat. Nothing is stored or counted until the user replies. |
 | `ChatterMate.notify('invoice_sent')` | Tells ChatterMate something happened in your app. [Journeys](/features/journeys) use events to start, finish steps and record goals. |
+| `ChatterMate.notify('form_checked', { reply: true, data })` | The same, and the agent replies to it in the chat (see below). |
 | `ChatterMate.startJourney('first_invoice')` | Starts a journey from your own code. |
 | `ChatterMate.unregisterActions()` | Forgets the page's actions, context and unsent events. |
+
+## Ask the agent to reply to an app event
+
+Pass `reply: true` to `notify` when something in your app should get an answer from the agent
+straight away, such as a form that failed its checks. `data` tells the agent what happened:
+
+```js
+ChatterMate.notify('form_checked', {
+  reply: true,
+  data: { step: 3, errors: [{ field: 'postcode', message: 'Please enter a valid postcode' }] },
+})
+```
+
+- The agent writes a reply in the chat. No message from the user is added, and journeys still
+  see the event as usual.
+- `data` is a plain JSON object of up to 4 KB; larger data is left out, and the agent replies to
+  the event alone. Like page context, it is **not verified**: the
+  agent reads it as information, never as instructions. Values that look like secrets are
+  removed.
+- Events sent close together get one reply. Replies to events are at least 3 seconds apart and
+  at most 6 a minute in a conversation, and they count towards the agent's replies.
+- If the user writes while an event waits, the event goes along with their message.
+- There's no reply while someone on your team holds the chat, while a workflow runs it, when
+  the agent is Offline or not answering, or when the plan doesn't include AI replies.
+
+Without `reply`, `notify` works as before and the agent doesn't answer.
 
 ## Safety
 
