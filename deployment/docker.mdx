@@ -322,7 +322,15 @@ small root volume the build overflows with `No space left on device`.
 - Slow-link download timeouts are already handled in the Dockerfiles
   (`PIP_DEFAULT_TIMEOUT=120` and `pip --retries 10`).
 
-6. Help Center custom domain stuck on "SSL Provisioning" / returns 404:
+6. `chattermate-deploy start` stops with "Could not pull the latest Docker images":
+
+Since `chattermate-deploy` 2.2.3, `start` stops when the pull fails rather than running
+older images already on the machine, which can be months behind. Check the connection
+and run `chattermate-deploy start` again, or add `--no-pull` to start on the cached
+images on purpose. Don't start the stack with `docker compose up` until a pull has
+finished.
+
+7. Help Center custom domain stuck on "SSL Provisioning" / returns 404:
 
 The domain never reached the edge, so no certificate was issued.
 
