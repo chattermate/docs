@@ -27,6 +27,7 @@
             "group": "Features",
             "pages": [
               "features/organization",
+              "features/billing-invoices",
               "features/ai-configuration",
               "features/ai-customization",
               "features/workflow-builder",
