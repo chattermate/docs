@@ -103,6 +103,8 @@ Each source shows its live status while it is being indexed:
 
 <Note>
 **Bot-protected sites.** If a site's bot protection (e.g. a Cloudflare / WordPress.com "Checking your browser" page) blocks automated crawling, the source fails with a clear message asking you to add the content manually — upload a PDF or paste the text instead.
+
+**HTTPS certificate problems.** If your domain serves a certificate issued for a different address (often a domain pointed at a host that no longer serves your site), the source fails with a message saying so. Ask your web host to fix the site's SSL certificate, then add the site again.
 </Note>
 
 ## Sharing knowledge between agents
