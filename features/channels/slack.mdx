@@ -91,6 +91,25 @@ Invite the bot to a channel and **@mention** it, or send it a direct message. Th
 Because Slack has no native bot "typing…" indicator, ChatterMate posts a brief placeholder message and edits it into the reply, so customers see immediate feedback while the agent thinks.
 </Tip>
 
+## One thread per request in direct messages
+
+By default, everything a person sends the bot by direct message is one conversation while it's open. For internal help desks, where one person raises unrelated requests over time from the same DM, turn on **Thread each direct message**:
+
+1. Go to **Settings → Integrations** and click **Manage** on the **Slack** card.
+2. Tick **Thread each direct message**. It saves straight away.
+
+With it on:
+
+- **Each top-level DM starts its own conversation.** The agent answers in that message's thread, and the first message in the thread says *"Reply in this thread to continue this request."*
+- **A reply in the thread continues the same conversation.** Human replies from the inbox and ticket updates (for example *"your ticket is resolved"*) go into that thread too.
+- **A new message outside the thread starts a new conversation**, with its own thread.
+
+It applies to new messages; a conversation already open keeps going where it is. A reply in the thread of a closed conversation starts a new conversation in that same thread, as @mention threads do.
+
+<Tip>
+You can also turn it on from the [CLI](/features/cli): `chattermate channels slack-threads <account-id> --on` (find the id with `chattermate channels list --channel slack`).
+</Tip>
+
 ## The App Home
 
 Open the app from the Slack sidebar to see its **Home** tab — a quick summary of what ChatterMate does, which AI agent is connected to the workspace and whether it's online, how to reach it, and a link straight to your dashboard.

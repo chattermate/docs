@@ -142,12 +142,14 @@ change configuration. Deleting tools, and replacing a widget's allowed sites, ar
     | `get_ingestion_status` | Progress of a knowledge import |
     | `link_knowledge` / `unlink_knowledge` | Link or unlink a source and an agent |
   </Tab>
-  <Tab title="Widgets & in-app actions">
+  <Tab title="Widgets, channels & in-app actions">
     | Tool | Description |
     | --- | --- |
     | `list_widgets` / `create_widget` | An agent's widgets, or a new one (its id goes in the embed code) |
     | `get_widget_embed_settings` | The sites a widget may run on |
     | `set_widget_allowed_domains` | Replace that list. In-app actions only run on a widget limited to its sites |
+    | `list_channel_accounts` | Connected messaging accounts (Slack, WhatsApp, Telegram, ...), their agent, and Slack's DM threading |
+    | `set_slack_dm_threads` | Slack: answer each top-level DM in its own thread, as its own conversation |
     | `list_actions` | An agent's [in-app actions](/features/in-app-actions), and when a page last registered each |
     | `create_action` | Declare an action: name, label, description, argument schema, confirm policy |
     | `update_action` | Change only the fields given; the action is named by its id or name |
