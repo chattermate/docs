@@ -62,14 +62,17 @@ the URL resolved, the key was accepted, and the model ID exists.
     Pull a model that supports tool calling, then list what you have:
 
     ```bash
-    ollama pull llama3.1:8b
+    ollama pull qwen2.5:7b
     ollama list
     ```
+
+    Also set `JSON_TOOL_OUTPUT_PROVIDERS=OPENAI_COMPATIBLE` on the backend; see
+    [Server settings for local models](#server-settings-for-local-models).
 
     | Field | Value |
     | --- | --- |
     | Base URL | `http://host.docker.internal:11434/v1` |
-    | Model Name | the `NAME` column from `ollama list`, e.g. `llama3.1:8b` |
+    | Model Name | the `NAME` column from `ollama list`, e.g. `qwen2.5:7b` |
     | API Key | `ollama` (any non-empty value) |
   </Tab>
 
@@ -151,19 +154,25 @@ container itself* — not your machine. Pick the form that matches where the mod
 | As a service on ChatterMate's Compose network | `http://<service-name>:11434/v1` |
 | On another machine, or a hosted gateway | its normal URL, e.g. `https://openrouter.ai/api/v1` |
 
-On Linux, `host.docker.internal` isn't defined by default. Add it to the `backend`
-service in your Compose file:
+On Linux, `host.docker.internal` isn't defined by default. Projects created with
+`chattermate-deploy` 2.2.3 or later already define it. For an older project, or your
+own Compose file, add it to the `backend` and `ticket_investigator` services (the
+ticket investigator calls the model too):
 
 ```yaml
   backend:
     extra_hosts:
       - "host.docker.internal:host-gateway"
+
+  ticket_investigator:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 ```
 
-Then recreate the backend so the change takes effect:
+Then recreate both so the change takes effect:
 
 ```bash
-docker compose up -d --force-recreate backend
+docker compose up -d --force-recreate backend ticket_investigator
 ```
 
 <Note>
@@ -189,15 +198,21 @@ Practical checks after connecting:
 
 1. Ask something only your knowledge base can answer — confirms tool calling works.
 2. Let the conversation reach a point where lead capture should fire.
-3. Ask to speak to a human — confirms handoff.
+3. Ask to speak to a human — confirms handoff. The agent needs **Transfer to Human**
+   turned on and at least one **Transfer Group** with a teammate in it (see
+   [AI customization](/features/ai-customization) and
+   [groups](/features/human-agents#groups-management)). Without a group the request
+   goes nowhere, whatever the model.
 
 If any of those silently do nothing, the model is the most likely cause. Try a larger
 one before debugging anything else.
 
 ## Server settings for local models
 
-Two backend settings matter for a model on your own hardware. Add them to `backend/.env`,
-then restart the backend (`docker compose up -d --force-recreate backend`).
+Two backend settings matter for a model on your own hardware. Set them in `backend/.env`,
+then restart the backend (`docker compose up -d --force-recreate backend`). Projects
+created with `chattermate-deploy` 2.2.3 or later already list both there: raise
+`AGENT_RUN_TIMEOUT` and uncomment `JSON_TOOL_OUTPUT_PROVIDERS`.
 
 | Setting | What it does | For a local model |
 | --- | --- | --- |
@@ -212,18 +227,23 @@ AGENT_RUN_TIMEOUT=600
 **Why `JSON_TOOL_OUTPUT_PROVIDERS`:** by default ChatterMate sends the knowledge search
 tool and `response_format` in the same request. llama.cpp rejects that with HTTP 400
 `failed to parse grammar`. LM Studio accepts it, but the model stops calling the search
-tool and answers without your knowledge base. Turn it on for Ollama too if the agent
-never searches. With the setting on, the model
+tool and answers without your knowledge base. Turn it on for Ollama too. With the
+setting on, the model
 gives its final answer through a `json` tool, so search runs as normal. Chat, FAQ
 generation and ticket investigation all follow it. Leave it off for hosted gateways such
 as OpenRouter, which handle `response_format` fine.
 
 <Note>
-  Needs ChatterMate v1.0.34 or later.
+  Use ChatterMate **v1.0.37 or later** with a local model. Earlier versions sent the
+  agent's instructions in a message role that Ollama ignores, so the model never saw
+  them: no knowledge search, no handoff, no guardrails. v1.0.37 also tells the model to
+  search before it answers, and if it replies in plain text instead of through the
+  `json` tool, asks once more so a handoff isn't lost.
 </Note>
 
 **Model size:** use a model with tool calling, 7B parameters or larger. In our tests,
-Qwen2.5-7B-Instruct on llama.cpp searched and answered correctly, while Qwen2.5-1.5B never
+Qwen2.5-7B-Instruct searched and answered correctly on llama.cpp, and on Ollama
+(`qwen2.5:7b`, v1.0.37) every request for a person reached the inbox. Qwen2.5-1.5B never
 called the tools at all.
 
 ### Embedding model
@@ -278,6 +298,19 @@ question into search keywords before it searches.
     [Server settings for local models](#server-settings-for-local-models)). On llama.cpp,
     also start the server with `--jinja`. If it still never searches, the model can't
     call tools: switch to a larger model that supports tool calling.
+  </Accordion>
+
+  <Accordion title="The agent ignores its instructions or says it is the model (&quot;I am Qwen&quot;)">
+    Upgrade to v1.0.37 or later. Older versions sent the agent's instructions in a
+    message role Ollama ignores, so the model answered as itself, without your
+    instructions, knowledge base or guardrails.
+  </Accordion>
+
+  <Accordion title="Asking for a person does nothing">
+    Check, in order: **Transfer to Human** is on for the agent and it has a
+    **Transfer Group** with a teammate in it; `JSON_TOOL_OUTPUT_PROVIDERS=OPENAI_COMPATIBLE`
+    is set; and you're on v1.0.37 or later, which keeps the handoff when a small model
+    answers in plain text.
   </Accordion>
 
   <Accordion title="Replies time out with an error">
