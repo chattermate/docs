@@ -1,0 +1,91 @@
+---
+title: 'WhatsApp replies not delivered'
+description: 'Meta blocks WhatsApp replies when your WhatsApp Business account has no payment method or is locked. Here is how ChatterMate shows it and how to fix it in Meta.'
+---
+
+# WhatsApp replies not delivered
+
+Sometimes Meta accepts a reply from your number and then refuses to deliver it. Customers keep messaging you, the AI answers, and nothing reaches them. The cause is always in **your own Meta account**: Meta blocks every message from the number until you fix it there. This is a setting in your Meta account, not a ChatterMate issue.
+
+## How ChatterMate tells you
+
+As soon as Meta blocks a reply, ChatterMate asks Meta why and shows you the fix:
+
+- **Settings → Integrations:** the WhatsApp card says *Meta is blocking replies from* your number. Click **Manage**, then **Manage** next to the number, for the steps.
+- **Inbox:** a line above the conversation list stays there while the number is blocked. Click **How to fix** for the steps.
+- **Conversations:** each blocked reply is marked **Not delivered: Meta blocked this reply**.
+- **Email:** the workspace owner gets one email with the same steps.
+
+Everything clears by itself once Meta delivers a reply again.
+
+## No payment method on your WhatsApp account
+
+Meta's message: *There is an error with the payment method.* (error 141006, or 131042)
+
+Meta requires a card on every WhatsApp Business account, even though replies to chats your customers start are free.
+
+<Steps>
+  <Step title="Open Meta Business Suite">
+    Go to [business.facebook.com](https://business.facebook.com) and sign in as an admin of the business that owns your WhatsApp number.
+  </Step>
+  <Step title="Open Billing and payments">
+    Go to **Billing and payments**, then **Accounts**.
+  </Step>
+  <Step title="Choose your WhatsApp account">
+    Choose the **WhatsApp Business account** for the number you connected.
+  </Step>
+  <Step title="Add a card">
+    Under **Payment methods**, add a card.
+  </Step>
+</Steps>
+
+Meta can take a few hours, up to about a day, to unblock the number. You don't need to reconnect it in ChatterMate.
+
+## Meta locked your WhatsApp Business account
+
+Meta's message: *Business account has been locked.* (error 131031)
+
+First check the payment method as above: a missing card is the usual cause. If the account already has a card, ask Meta to review it:
+
+<Steps>
+  <Step title="Open Business Support Home">
+    Go to [business.facebook.com/business-support-home](https://business.facebook.com/business-support-home).
+  </Step>
+  <Step title="Open Account quality">
+    Open **Account quality** and choose your WhatsApp Business account.
+  </Step>
+  <Step title="Request a review">
+    Click **Request review**. Replies start working again once Meta lifts the lock.
+  </Step>
+</Steps>
+
+## Your business isn't verified
+
+Meta's error: 141010
+
+This only limits starting new chats, for example with templates. Replies to customers who message you still go out. Verify your business in **Business settings → Security center** when you're ready to raise the limit.
+
+## The PIN doesn't match
+
+Meta's message: *Two step verification PIN Mismatch* (error 133005)
+
+The number has a two-step verification PIN that ChatterMate doesn't know.
+
+<Steps>
+  <Step title="Turn off two-step verification">
+    In [WhatsApp Manager](https://business.facebook.com/wa/manage/home/), go to **Phone numbers**, choose the number, open **Two-step verification** and turn it off.
+  </Step>
+  <Step title="Reconnect">
+    In ChatterMate, open **Settings → Integrations**, click **Manage** on the WhatsApp card, then **Reconnect**, and choose the same number.
+  </Step>
+</Steps>
+
+## The number isn't registered
+
+Meta's error: 133010
+
+Click **Reconnect** for the number in **Settings → Integrations** and choose the same number. ChatterMate registers it with Meta again.
+
+## Anything else
+
+Open [WhatsApp Manager](https://business.facebook.com/wa/manage/home/), check the alerts on your number and its WhatsApp Business account, and fix what Meta lists there. ChatterMate shows Meta's own message beside the steps so you can match it.
