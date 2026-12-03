@@ -5,7 +5,7 @@ description: 'Connect a Slack workspace to ChatterMate with one-click OAuth so y
 
 # Slack
 
-Connect a Slack workspace and your AI agent answers **@mentions** in channels and **direct messages** to the bot. Replies stay in-thread, teammates can take over from the ChatterMate inbox, and the agent shows real display names and a typing indicator.
+Connect a Slack workspace and your AI agent answers **@mentions** in channels and **direct messages** to the bot. Replies stay in-thread, the agent follows the threads it's mentioned in, teammates can take over from the ChatterMate inbox, and the agent shows real display names and a typing indicator.
 
 <Frame caption="@mention the bot in any channel — it answers in the thread.">
   <img src="/images/slack-thread.webp" alt="ChatterMate answering an @mention inside a Slack thread" />
@@ -23,11 +23,19 @@ Connect a Slack workspace and your AI agent answers **@mentions** in channels an
     Go to [api.slack.com/apps](https://api.slack.com/apps) → **Create New App** → **From scratch**. Name it **ChatterMate** and pick your workspace.
   </Step>
   <Step title="Add bot scopes">
-    Under **OAuth & Permissions → Bot Token Scopes**, add exactly these four:
+    Under **OAuth & Permissions → Bot Token Scopes**, add these seven:
 
-    `app_mentions:read`, `chat:write`, `im:history`, `users:read`
+    | Scope | Why |
+    |---|---|
+    | `app_mentions:read` | Receive @mentions |
+    | `chat:write` | Post replies |
+    | `im:history` | Read direct messages to the bot |
+    | `users:read` | Show real display names instead of user IDs |
+    | `channels:history` | Follow the threads the bot is mentioned in, in public channels |
+    | `groups:history` | The same in private channels the bot was invited to |
+    | `assistant:write` | Show "thinking…" and suggested prompts in Slack's assistant panel |
 
-    That's the full set ChatterMate uses — receive @mentions, post replies, read direct messages, and resolve real display names instead of raw user IDs. Nothing more is requested.
+    Slack grants the history scopes for whole channels. ChatterMate only reads the threads the bot was mentioned in, in channels it was added to.
   </Step>
   <Step title="Set the OAuth redirect URL">
     Still under **OAuth & Permissions**, add a **Redirect URL**:
@@ -45,6 +53,8 @@ Connect a Slack workspace and your AI agent answers **@mentions** in channels an
     |---|---|
     | `app_mention` | Answer when the bot is @mentioned in a channel |
     | `message.im` | Answer direct messages to the bot |
+    | `message.channels` | Follow the threads the bot is mentioned in (public channels) |
+    | `message.groups` | Follow the threads the bot is mentioned in (private channels) |
     | `app_home_opened` | Show the Home tab and send the first-open welcome |
     | `app_uninstalled` | Purge the stored token when the app is removed |
     | `tokens_revoked` | Purge the stored token when access is revoked |
@@ -90,6 +100,21 @@ Invite the bot to a channel and **@mention** it, or send it a direct message. Th
 <Tip>
 Because Slack has no native bot "typing…" indicator, ChatterMate posts a brief placeholder message and edits it into the reply, so customers see immediate feedback while the agent thinks.
 </Tip>
+
+## Threads in channels
+
+Once someone @mentions the bot in a thread, the bot follows that thread:
+
+- **It reads the thread first.** Mentioned partway through a thread, the agent reads what was said before (up to the first 15 messages) and answers with that in mind.
+- **The person who mentioned it doesn't need to @ it again.** Their replies in the thread are answered like a DM.
+- **Other people's replies are kept, not answered.** They show in the inbox under the name of whoever wrote them, and the agent knows what they said the next time it answers. They don't page your team; a teammate who has taken the conversation over sees them like any other message.
+- **A closed conversation reopens** only when the person who mentioned the bot replies, or someone @mentions it again. The reopened conversation starts with what was said in the thread.
+
+The bot only sees threads in channels it's a member of: add it from the channel's details, under its apps, or @mention it in the channel and accept Slack's offer to add it. Threads it was never mentioned in are ignored and nothing from them is stored.
+
+<Note>
+Workspaces connected before thread following was added need to reconnect once to grant the new permissions. Go to **Settings → Integrations**, click **Manage** on the **Slack** card, and click **Reconnect**. Until then, the bot answers @mentions as before but can't read or follow the thread.
+</Note>
 
 ## One thread per request in direct messages
 

@@ -274,7 +274,8 @@ Every command supports a `--json` flag for machine-readable output, making the C
 
   <Accordion title="Messaging channels" icon="comments">
     ```bash
-    # Connected channel accounts, the agent each routes to, and Slack's DM threading
+    # Connected channel accounts, the agent each routes to, Slack's DM threading,
+    # and which accounts need reconnecting
     chattermate channels list
     chattermate channels list --channel slack
 
@@ -449,7 +450,7 @@ Every command supports a `--json` flag for machine-readable output, making the C
 | `chattermate workflow get\|create\|update\|nodes\|set-nodes` | Manage workflows |
 | `chattermate knowledge add-file\|add-url\|list\|link\|unlink\|status` | Manage knowledge sources (local PDFs or URLs) |
 | `chattermate widget create\|list\|domains` | Create/list embeddable widgets, and set the sites each may run on |
-| `chattermate channels list\|slack-threads` | List connected messaging accounts; show or set Slack's [thread per DM](/features/channels/slack#one-thread-per-request-in-direct-messages) |
+| `chattermate channels list\|slack-threads` | List connected messaging accounts and which need reconnecting; show or set Slack's [thread per DM](/features/channels/slack#one-thread-per-request-in-direct-messages) |
 | `chattermate action list\|create\|update\|enable\|disable\|delete\|model-view` | Declare the [in-app actions](/features/in-app-actions) an agent can run in your app |
 | `chattermate journey list\|templates\|context-keys\|show\|create\|from-template\|update\|status\|order\|delete\|funnel\|stuck` | Build and track [journeys](/features/journeys) (Pro) |
 | `chattermate lead-capture show\|set` | Show/configure an agent's lead capture (Pro) |
