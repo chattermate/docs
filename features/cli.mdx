@@ -274,7 +274,8 @@ Every command supports a `--json` flag for machine-readable output, making the C
 
   <Accordion title="Messaging channels" icon="comments">
     ```bash
-    # Connected channel accounts, the agent each routes to, and Slack's DM threading
+    # Connected channel accounts, the agent each routes to, Slack's DM threading,
+    # and anything stopping one replying (a Slack workspace to reconnect, a WhatsApp number Meta blocks)
     chattermate channels list
     chattermate channels list --channel slack
 
