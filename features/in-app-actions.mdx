@@ -197,6 +197,22 @@ I have read and accept the [terms](https://example.com/terms) & [privacy policy]
 - The field only shows for *Always asks* and *Asks if overwriting*. An action that never asks
   has no card, so it keeps no text.
 
+#### Links that change with the page
+
+The text can use values the page sends with [`setContext`](#tell-the-agent-whats-on-screen),
+written as `{{ctx.name}}`. One action can then show each visitor their own country's terms:
+
+```md
+I have read and accept the [terms]({{ctx.terms_url}}) & [privacy policy]({{ctx.privacy_url}}).
+```
+
+- The values come only from the page, never from the agent's reply, so a reply can't change what
+  the user agrees to.
+- The filled text gets the same checks as saved text: Markdown links only, `http://` or
+  `https://`, up to 500 characters.
+- If a value is missing or isn't a web address, the card shows the link's words without the
+  link. The user never sees `{{...}}`.
+
 ## Tell the agent what's on screen
 
 `setContext` passes page state the agent can use, such as the plan the user is on or the screen
