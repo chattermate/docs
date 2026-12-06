@@ -59,6 +59,7 @@ Click **Google** or **Microsoft** under the sign-in form.
 
 The first time a team member signs in this way, ChatterMate links the Google or Microsoft account to the team member with the **same email address**, as long as the provider confirms that address (the same rules as for signup, above). From then on the link is used, so sign-in keeps working even if the address on the Google or Microsoft side changes.
 
+- On ChatterMate Cloud, signing in with an account whose address has no ChatterMate account yet takes you to signup, as if you had started there. The organization step says there's no account for that email yet; click **Use another account** if you meant a different one.
 - A team member can link **one account per provider**.
 - SSO never adds people to a team. [Invite them](/features/organization) first; they can then sign in with SSO.
 - Changing a team member's email address removes their links, and they link again at their next SSO sign-in.
@@ -68,7 +69,8 @@ The first time a team member signs in this way, ChatterMate links the Google or 
 
 | Message | What it means |
 |---|---|
-| No team account matches that e-mail address. | Nobody on a team uses this address. Ask an admin for an invite, or [sign up](https://app.chattermate.chat/signup) to start your own organization. |
+| There's no account for that email. Ask your admin to invite you. | Self-hosted: nobody on a team uses this address. Ask an admin for an invite. (On Cloud you go to signup instead.) |
+| Your team account is no longer active. | An admin deactivated the team member with this address. Ask an admin to reactivate you. |
 | The provider has not verified that account's e-mail address… | The account has the right address, but the provider can't confirm it belongs to the account (for example, a Microsoft work account on a domain Microsoft hasn't verified). Sign in with your password instead. |
 | Your team account is linked to a different account from this provider. | Ask an admin to unlink the old account, then sign in again. |
 | This workspace only accepts accounts from its own Google domain. | A self-hosted install that only allows its own Google Workspace domain. |
