@@ -52,3 +52,11 @@ Add your Official Account as a friend (scan its QR code from the Official Accoun
 <Note>
 No heavy approval is needed to send and receive messages — a working Official Account is enough. A **Verified** or **Premium** badge (blue/green) is optional; apply for it in the Official Account Manager if you want the verified checkmark (LINE reviews the business over a few days).
 </Note>
+
+## Your monthly message quota
+
+LINE counts the messages an Official Account sends toward a monthly quota that depends on your LINE plan. When your AI agent answers within about a minute of the customer's message, ChatterMate sends it as a LINE reply, which doesn't count toward that quota. Messages sent later, such as a teammate's reply from the inbox, go out as push messages and do count.
+
+<Note>
+Self-hosting? Free replies need Redis (`REDIS_ENABLED=true`). Without it, every LINE message is sent as a push message.
+</Note>
