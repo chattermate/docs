@@ -125,6 +125,17 @@ A source can ground more than one agent. From the dedicated Knowledge base page 
 When you edit a page, it is re-embedded and every agent that uses that source immediately benefits — no manual reprocessing needed.
 </Note>
 
+## When a source or an agent has no link
+
+An agent answers only from the sources linked to it. ChatterMate warns you when something isn't linked, and the warning stays until you fix it:
+
+- **Knowledge base page.** A banner lists every source that no agent uses. With one agent, click **Link to** followed by the agent's name to link them all. With several agents, each source gets its own row: choose the agent and click **Link**.
+- **AI agents list.** An agent with no sources shows a **No knowledge** badge.
+- **Agent page.** Every tab of an agent with no sources shows a notice. Click **Add knowledge** to open the **Knowledge** tab.
+- **Deleting a source.** If it's the last source an agent uses, the confirmation names that agent, since it would be left with nothing to answer from.
+
+Sources still being crawled aren't flagged. They may be linked when the crawl finishes.
+
 ## Notifications
 
 When Firebase Cloud Messaging is enabled, ChatterMate notifies you when a source finishes processing:
