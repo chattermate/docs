@@ -1,0 +1,45 @@
+---
+title: 'Email settings'
+description: 'Choose which ChatterMate emails reach you: customer alerts when someone waits for a reply, and updates such as your first chat, a weekly summary and setup tips.'
+---
+
+# Email settings
+
+On ChatterMate Cloud, each person on your team chooses which emails they get from us.
+Open **Settings → Profile** and find the **Emails** card. Each switch saves as soon as you flip it.
+
+## The emails
+
+| Switch | What you get |
+| --- | --- |
+| **Customer alerts** | An email when a customer has waited 30 minutes for a reply, or when your plan stops the AI answering. |
+| **Updates** | Your first customer chat, a weekly summary, setup tips and plan reminders. |
+
+Account and billing emails, such as sign-in codes, password resets and invoices, always go.
+They aren't on the card.
+
+## Who gets them
+
+Each email goes to one person in the organization, not to the whole team:
+
+- **Customer alerts** go to someone who manages the organization or its subscription.
+- **Updates** go to someone who manages AI agents or the subscription.
+
+The card only lists the emails that reach you. A teammate who gets none of them doesn't see the card.
+To change who manages what, see [Roles](/features/roles).
+
+## No customer details in emails
+
+Alerts and updates never include what a customer wrote, or their name or phone number.
+To read the conversation, follow the link in the email to your dashboard.
+
+## From the CLI or an AI assistant
+
+```bash
+chattermate email show                  # which emails you get
+chattermate email set --no-updates      # turn updates off
+chattermate email set --alerts --updates
+```
+
+The [MCP server](/features/mcp-server) has the same settings as `get_email_settings` and
+`set_email_settings`. Both apply only to your own emails. See the [CLI](/features/cli).
