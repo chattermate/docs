@@ -28,6 +28,7 @@
             "pages": [
               "features/organization",
               "features/billing-invoices",
+              "features/email-settings",
               "features/ai-configuration",
               "features/ai-customization",
               "features/workflow-builder",

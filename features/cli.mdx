@@ -287,6 +287,18 @@ Every command supports a `--json` flag for machine-readable output, making the C
     See [Slack → One thread per request](/features/channels/slack#one-thread-per-request-in-direct-messages).
   </Accordion>
 
+  <Accordion title="Email settings" icon="envelope">
+    ```bash
+    # Which ChatterMate emails reach you (Cloud)
+    chattermate email show
+
+    # Turn customer alerts or updates on or off; leave one out to keep it
+    chattermate email set --no-updates
+    chattermate email set --alerts --updates
+    ```
+    See [Email settings](/features/email-settings).
+  </Accordion>
+
   <Accordion title="In-app actions" icon="bolt">
     Declare what the agent can do inside your web app. Your page supplies the code with
     `ChatterMate.registerActions` — see [In-app actions](/features/in-app-actions).
@@ -451,6 +463,7 @@ Every command supports a `--json` flag for machine-readable output, making the C
 | `chattermate knowledge add-file\|add-url\|list\|link\|unlink\|status` | Manage knowledge sources (local PDFs or URLs) |
 | `chattermate widget create\|list\|domains` | Create/list embeddable widgets, and set the sites each may run on |
 | `chattermate channels list\|slack-threads` | List connected messaging accounts and anything stopping one replying, with [the fix](/features/channels/whatsapp-replies-not-delivered); show or set Slack's [thread per DM](/features/channels/slack#one-thread-per-request-in-direct-messages) |
+| `chattermate email show\|set` | Show or change which ChatterMate [emails](/features/email-settings) reach you (Cloud) |
 | `chattermate action list\|create\|update\|enable\|disable\|delete\|model-view` | Declare the [in-app actions](/features/in-app-actions) an agent can run in your app |
 | `chattermate journey list\|templates\|context-keys\|show\|create\|from-template\|update\|status\|order\|delete\|funnel\|stuck` | Build and track [journeys](/features/journeys) (Pro) |
 | `chattermate lead-capture show\|set` | Show/configure an agent's lead capture (Pro) |
