@@ -9,7 +9,7 @@ Connect a shared support inbox (like `support@yourcompany.com`) and your AI agen
 
 ## How email flows
 
-- **Inbound:** your mailbox forwards each incoming email to a forwarding address ChatterMate creates for the inbox (it ends in `@in.chattermate.chat`).
+- **Inbound:** your mailbox forwards each incoming email to a forwarding address ChatterMate creates for the inbox, named after your business (for example `acme@in.chattermate.chat`).
 - **Outbound:** ChatterMate sends the reply under your inbox's name, and the customer's answer comes back to your support address. Or send from your own mail server so replies come from your address exactly. Replies keep the `Message-ID`/`References` headers so they thread correctly in the customer's mailbox.
 
 ## Step 1: Connect the inbox
@@ -34,7 +34,7 @@ Copy the forwarding address and set up forwarding in your mail provider. The set
   <Accordion title="Gmail / Google Workspace">
     1. In Gmail, open **Settings → See all settings → Forwarding and POP/IMAP**.
     2. Click **Add a forwarding address** and paste the forwarding address.
-    3. Gmail asks to confirm the forwarding address. ChatterMate confirms it for you; reload Gmail's settings to see it. If it can't, the setup screen shows a **Confirm in Gmail** button or Gmail's message with its steps.
+    3. Gmail asks to confirm the forwarding address. ChatterMate confirms it for you when the request comes from your support address; reload Gmail's settings to see it. If it can't, the setup screen shows a **Confirm in Gmail** button or Gmail's message with its steps.
     4. Choose **Forward a copy of incoming mail**, keep Gmail's copy, and save.
   </Accordion>
   <Accordion title="Outlook / Microsoft 365">
