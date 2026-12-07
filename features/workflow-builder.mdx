@@ -170,11 +170,10 @@ Let a human agent handle the conversation
 **Purpose**: Transfer the conversation to a live human agent when AI assistance isn't sufficient
 
 **Configuration**:
-- **Agent Assignment**: Specify which agents can handle transfers
-- **Transfer Conditions**: Define when transfers should occur
-- **Context Passing**: Share conversation history with human agents
-- **Escalation Rules**: Set priority and urgency levels
+- **Team**: The team whose inbox gets the chat. Pick one of your teams, or leave it on **The agent's default team**. If the team you picked is later deleted, the node shows **Deleted team** and chats go to the agent's default team until you pick another.
 - **Message**: What the customer is told when the chat is handed over. Leave it empty to let the AI word it.
+
+The whole conversation so far goes with the chat, so the person who picks it up sees what was said. If the agent has no team at all, the chat is still marked as handed over and the customer is told someone will get back to them.
 
 On web chat, the customer is then asked for the name and email you don't have yet, as with every other handover.
 
