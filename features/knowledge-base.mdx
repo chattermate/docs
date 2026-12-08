@@ -108,7 +108,7 @@ Each source shows its live status while it is being indexed:
 
 **Site down.** If your site's server (or the CDN in front of it, e.g. a Cloudflare 522) answers with an error, the source fails with "is down right now". The error page is never learned as your content. Add the site again once it opens in your browser.
 
-**www and the bare domain.** If the `www` address you add is broken but the bare domain works (or the other way round for `www` with no DNS record), ChatterMate reads the working one.
+**www and the bare domain.** If the `www` address you add is down or has no DNS record but the bare domain works, ChatterMate reads the bare domain instead.
 </Note>
 
 ## Sharing knowledge between agents
