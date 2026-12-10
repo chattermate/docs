@@ -9,11 +9,12 @@ ChatterMate can be deployed using Docker in both development and production envi
 
 ## One-click install on hosting panels
 
-If your server runs a hosting control panel, you can install ChatterMate from the panel instead of setting up Docker Compose yourself.
+You can install ChatterMate from a hosting control panel or a managed host instead of setting up Docker Compose yourself.
 
 - **[Panelica](https://panelica.com)** (version 1.0.607 or later): open **Docker Manager**, find **ChatterMate** in the catalogue and deploy it. The template includes PostgreSQL with pgvector and Redis, and pins a tested ChatterMate release by image digest. When it's running, the panel shows the address and port to open, and you create your account there.
+- **[Selfhost.dev](https://selfhost.dev/deploy/chattermate/)**: pick a server size and region, set your admin login and deploy. It creates the server for you and sets up ChatterMate on an HTTPS address. You pay Selfhost.dev for the server, and add your own AI provider key once it's running.
 
-The panel template follows ChatterMate releases with a short delay, since each new version is reviewed before the panel ships it.
+The Panelica template follows ChatterMate releases with a short delay, since each new version is reviewed before the panel ships it.
 
 ## Development Setup
 
