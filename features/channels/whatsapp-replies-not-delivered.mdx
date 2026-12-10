@@ -1,22 +1,67 @@
 ---
 title: 'WhatsApp replies not delivered'
-description: 'Meta blocks WhatsApp replies when your WhatsApp Business account has no payment method or is locked. Here is how ChatterMate shows it and how to fix it in Meta.'
+description: 'Why a WhatsApp reply shows Not delivered in ChatterMate, what each Meta error means, and how to fix it: test numbers, payment, templates, limits and access.'
 ---
 
 # WhatsApp replies not delivered
 
-Sometimes Meta accepts a reply from your number and then refuses to deliver it. Customers keep messaging you, the AI answers, and nothing reaches them. The cause is always in **your own Meta account**: Meta blocks every message from the number until you fix it there. This is a setting in your Meta account, not a ChatterMate issue.
+Sometimes Meta refuses to deliver a reply. The customer keeps messaging you, the AI answers, and nothing reaches them. ChatterMate tells you why under the reply and what to do about it.
+
+Some problems affect **every reply from the number**, such as a Meta test number or a missing payment method. Others affect **one message or customer**, such as the 24-hour window.
 
 ## How ChatterMate tells you
 
-As soon as Meta blocks a reply, ChatterMate asks Meta why and shows you the fix:
+- **Conversations:** the reply is marked **Not delivered**, with the reason and the fix under it.
+- **Settings → Integrations:** the WhatsApp card says which number has a problem. Click **Manage**, then **Manage** next to the number, for the steps.
+- **Inbox:** a line above the conversation list stays there while a number can't deliver replies. Click **How to fix** for the steps.
+- **Email:** the workspace owner gets one email with the same steps when a whole number is affected.
 
-- **Settings → Integrations:** the WhatsApp card says *Meta is blocking replies from* your number. Click **Manage**, then **Manage** next to the number, for the steps.
-- **Inbox:** a line above the conversation list stays there while the number is blocked. Click **How to fix** for the steps.
-- **Conversations:** each blocked reply is marked **Not delivered: Meta blocked this reply**.
-- **Email:** the workspace owner gets one email with the same steps.
+The warnings clear by themselves once Meta delivers a reply again.
 
-Everything clears by itself once Meta delivers a reply again.
+## What your number can do
+
+Open the number from **Settings → Integrations → WhatsApp → Manage** to see its status, read from Meta:
+
+| Status | What it means |
+| --- | --- |
+| **Ready** | It can reply to customers. If Meta reports a daily limit for starting new chats, that shows too. |
+| **Test number** | It can only message up to 5 numbers you add in Meta. [Connect your own number](#meta-test-number). |
+| **Display name pending review** | Replies work. Customers see your number until Meta approves the name. |
+| **Number verification expired** | Verify the number again in WhatsApp Manager. |
+| **Display name rejected** | Change the name in WhatsApp Manager. |
+| **Low quality rating** | Customers blocked or reported your messages, so Meta may limit the number. |
+| **Blocked by Meta** | Replies fail until you fix the problem in your Meta account. |
+
+## Meta test number
+
+Meta's message: *Recipient phone number not in allowed list* (error 131030)
+
+The free number Meta gives every new app is for testing. It can't message your customers, only up to 5 phone numbers you add yourself. Meta's test numbers usually start with +1 555.
+
+**To reply to customers, connect your own number:**
+
+<Steps>
+  <Step title="Open your WhatsApp numbers">
+    In ChatterMate, go to **Settings → Integrations** and click **Manage** on the WhatsApp card.
+  </Step>
+  <Step title="Add your number">
+    Click **Add number** and [connect your own WhatsApp number](/features/channels/whatsapp). If your plan's limit is reached, disconnect the test number first.
+  </Step>
+</Steps>
+
+**Just testing? Add the phone you test with:**
+
+<Steps>
+  <Step title="Open your Meta app">
+    Go to [developers.facebook.com/apps](https://developers.facebook.com/apps/) and open the app your test number belongs to.
+  </Step>
+  <Step title="Open API Setup">
+    Go to **WhatsApp → API Setup**.
+  </Step>
+  <Step title="Add the phone number">
+    Under **To**, add the phone number and confirm it with the code Meta sends.
+  </Step>
+</Steps>
 
 ## No payment method on your WhatsApp account
 
@@ -85,6 +130,36 @@ The number has a two-step verification PIN that ChatterMate doesn't know.
 Meta's error: 133010
 
 Click **Reconnect** for the number in **Settings → Integrations** and choose the same number. ChatterMate registers it with Meta again.
+
+## ChatterMate lost access to your number
+
+Meta's errors: 190 or 102 (access expired), 10, 200 or 131005 (permission missing)
+
+Open **Settings → Integrations**, click **Manage** on the WhatsApp card, then **Reconnect**, and choose the same number. Allow every permission Meta asks for. If you connected your own Meta app, check that its system user has full control of the WhatsApp Business account.
+
+## Meta restricted or limited the number
+
+Meta's errors: 368 (policy restriction), 131048 (too many blocks or reports)
+
+Open [WhatsApp Manager](https://business.facebook.com/wa/manage/home/) and check the alerts and quality rating on your number. For a policy restriction, fix what Meta names or request a review in [Business Support Home](https://business.facebook.com/business-support-home). For blocks and reports, send fewer messages people didn't ask for. The limit lifts as the rating improves.
+
+## One message wasn't delivered
+
+These don't stop your other replies:
+
+| Meta error | What happened | What to do |
+| --- | --- | --- |
+| 131047 | More than 24 hours passed since the customer last wrote. | Send an approved [template](/features/channels/whatsapp#message-templates). |
+| 131026 | WhatsApp couldn't deliver to this customer. They may not use WhatsApp, or may need to update the app or accept its terms. | Check the number with the customer. |
+| 131049 | Meta held back a marketing message so the customer doesn't get too many. | Wait a day or two before trying again. |
+| 130429, 80007, 4, 613 | Too many messages went out too quickly. | Wait a minute and send it again. |
+| 131056 | Too many messages went to this one customer. | Wait a few minutes. |
+| 131021 | The customer's number is your own business number. | Test from a different phone. |
+| 132001 | Meta can't find the template in this language. | Check its name and language in WhatsApp Manager. |
+| 132000, 132012 | The template's variables don't match. | Fill in every variable in the right format. |
+| 132015, 132016 | Meta paused or disabled the template. | Edit it or pick another one. |
+| Other 132 errors | Meta rejected the template. | Check it's approved and every variable is filled. |
+| 131052, 131053 | Meta couldn't send the attached file. | Check the file type and size. |
 
 ## Anything else
 
