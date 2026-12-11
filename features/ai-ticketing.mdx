@@ -43,6 +43,21 @@ Every new ticket is **triaged** by the AI: it sets priority, severity and intent
 title into one clear line, and **deduplicates** against open tickets so the same incident doesn't
 spawn ten tickets.
 
+## When a customer reports the same issue again
+
+If a customer starts a new chat about an issue they already have an open ticket for, the AI adds
+the new details to that ticket and links the new chat to it. A different issue gets its own ticket.
+
+| The earlier ticket is | What happens |
+|---|---|
+| Open or being worked on | The details are added and its status stays the same |
+| Waiting for the customer to confirm the fix | The details are added and the ticket reopens |
+| Resolved or closed | It is left alone and a new ticket opens |
+
+On your website, a customer is recognised when they come back in the same browser. To recognise
+them on any device, sign them in with their email using [widget authentication](/features/authentication).
+Customers can only ask about their own tickets: a ticket number alone doesn't show anyone else's.
+
 ## The investigation — a glass box
 
 When investigation sources are connected, the AI works the ticket like an on-call engineer, and you
