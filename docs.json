@@ -67,6 +67,7 @@
               "features/channels/sms",
               "features/channels/line",
               "features/channels/whatsapp",
+              "features/channels/whatsapp-business-app",
               "features/channels/whatsapp-replies-not-delivered",
               "features/channels/messenger",
               "features/channels/instagram"
