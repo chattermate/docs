@@ -252,31 +252,25 @@ For REST APIs and web services:
 MCP tools run with the same permissions as your application. Always validate tool configurations and limit access to sensitive resources.
 </Warning>
 
-## Tool Status Management
+## Turning tools on and off
 
-### Tool States
+Open your agent and go to **MCP Tools**. Each connector has a switch.
 
-<AccordionGroup>
-  <Accordion title="Enabled">
-    - Tool is active and available to the agent
-    - Will be loaded when the agent starts
-    - Can be used in conversations
-  </Accordion>
-  
-  <Accordion title="Disabled">
-    - Tool configuration is saved but not active
-    - Will not be loaded by the agent
-    - Can be re-enabled without reconfiguration
-  </Accordion>
-  
-  <Accordion title="Error">
-    - Tool failed to initialize or connect
-    - Check configuration and credentials
-    - Review logs for detailed error information
-  </Accordion>
-</AccordionGroup>
+- **On:** your agent can use the connector's tools.
+- **Off:** your agent can't use them, but the connector's settings are kept. Switch it back on any time.
 
-### Troubleshooting
+The switch applies to **every agent** using the connector. It turns the whole connector on or off, not single tools inside it.
+
+| You want to | Do this |
+| --- | --- |
+| Stop it for every agent, for now | Turn the switch off |
+| Stop it for one agent only | Click **Unlink** on that agent. Use **Link Existing** to add it back |
+| Check that it connects | Click **Test** |
+| Remove it for your whole organization | Click **Delete**. This also deletes its settings |
+
+You can also use the [CLI](/features/cli): `chattermate mcp-tools list`, then `chattermate mcp-tools off <id>` or `on <id>`.
+
+## Troubleshooting
 
 Common issues and solutions:
 
