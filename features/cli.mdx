@@ -292,13 +292,13 @@ Every command supports a `--json` flag for machine-readable output, making the C
     # Conversations with every message, as CSV (a row per message) or JSON
     chattermate chats export --from 2026-12-01 --to 2026-12-31 --format csv -o december.csv
 
-    # Narrow it like the inbox: channel, status, AI agent, teammate, search
+    # The last 3 months, narrowed like the inbox: channel, status, AI agent, teammate, search
     chattermate chats export --channel whatsapp --status transferred -f json -o handovers.json
 
     # Particular conversations (repeat, up to 100)
     chattermate chats export --session-id <id> --session-id <id>
     ```
-    Dates are whole days in UTC. Needs a paid plan and the `export_chats` permission. See [Export conversations](/features/export-conversations).
+    Dates are whole days in UTC, up to 3 months apart (no `--from`: the 3 months before `--to`). Needs a paid plan and the `export_chats` permission. See [Export conversations](/features/export-conversations).
   </Accordion>
 
   <Accordion title="Email settings" icon="envelope">

@@ -18,7 +18,7 @@ Exporting conversations is on the **paid plans** of ChatterMate Cloud. It isn't 
    - **All conversations**: everything you can see in the inbox.
    - **This view**: the view you have open, with your search and filters.
    - **The open conversation**: the one open beside the list (on wider screens).
-3. Optionally set **From** and **To** dates. A conversation is included when it had a message in that range, and it always comes with all its messages.
+3. Set the **From** and **To** dates, up to 3 months apart. The dialog starts with the last 3 months. A conversation is included when it had a message in that range, and it always comes with all its messages. The open conversation needs no dates.
 4. Pick **CSV** or **JSON** and click **Download**.
 
 If nothing matches, the dialog says so and no file is saved.
@@ -80,7 +80,7 @@ An export only ever holds the conversations you can see in the inbox. A teammate
 
 ## Limits
 
-One export holds up to 10,000 conversations. For more, export a shorter date range at a time.
+One export covers up to 3 months and up to 25,000 conversations. For a longer stretch, export it in parts.
 
 ## From the CLI
 
@@ -88,11 +88,11 @@ One export holds up to 10,000 conversations. For more, export a shorter date ran
 # Everything in December, one row per message
 chattermate chats export --from 2026-12-01 --to 2026-12-31 --format csv -o december.csv
 
-# WhatsApp conversations that went to a person, as JSON
+# WhatsApp conversations that went to a person in the last 3 months, as JSON
 chattermate chats export --channel whatsapp --status transferred --format json -o handovers.json
 ```
 
-CLI dates are whole days in UTC. See [CLI](/features/cli) for the other options (`--agent-id`, `--assignee`, `--search`, `--session-id`).
+CLI dates are whole days in UTC. Without `--from`, an export starts 3 months before `--to` (today by default). See [CLI](/features/cli) for the other options (`--agent-id`, `--assignee`, `--search`, `--session-id`).
 
 ## From an AI assistant (MCP)
 
@@ -102,8 +102,8 @@ The [MCP server](/features/mcp-server) has an `export_chats` tool. It saves the 
 
 ```bash
 curl -H "Authorization: Bearer $CHATTERMATE_TOKEN" \
-  "https://api.chattermate.chat/api/v1/enterprise/inbox/export?format=csv&date_from=2026-12-01T00:00:00Z" \
+  "https://api.chattermate.chat/api/v1/enterprise/inbox/export?format=csv&date_from=2026-12-01T00:00:00Z&date_to=2026-12-31T23:59:59Z" \
   -o conversations.csv
 ```
 
-Use a [personal access token](/features/cli#personal-access-tokens) or a dashboard login. The parameters match the inbox's filters: `format`, `date_from`, `date_to`, `channel`, `status`, `agent_id`, `user_id`, `view`, `q`, and `session_id` (repeat it, up to 100). The `X-Conversation-Count` response header says how many conversations the file holds.
+Use a [personal access token](/features/cli#personal-access-tokens) or a dashboard login. The parameters match the inbox's filters: `format`, `date_from`, `date_to`, `channel`, `status`, `agent_id`, `user_id`, `view`, `q`, and `session_id` (repeat it, up to 100). `date_from` is required, and `date_to` (default now) at most 3 months after it, unless you pick conversations by `session_id`. The `X-Conversation-Count` response header says how many conversations the file holds.
