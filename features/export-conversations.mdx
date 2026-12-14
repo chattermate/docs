@@ -1,11 +1,15 @@
 ---
 title: 'Export Conversations'
-description: 'Download your inbox conversations with every message as a CSV or JSON file, from the dashboard, the CLI, the MCP server or the API.'
+description: 'Download your inbox conversations with every message as a CSV or JSON file, from the dashboard, the CLI, the MCP server or the API. On the paid plans of ChatterMate Cloud.'
 ---
 
 # Export Conversations
 
-Download conversations with every message in full, to keep a record, review them in a spreadsheet or load them into another tool. Exports work on every plan, and on open source.
+Download conversations with every message in full, to keep a record, review them in a spreadsheet or load them into another tool.
+
+<Note>
+Exporting conversations is on the **paid plans** of ChatterMate Cloud. It isn't part of the open-source edition. On the Free plan the Export button links to the plans.
+</Note>
 
 ## From the inbox
 
@@ -98,7 +102,7 @@ The [MCP server](/features/mcp-server) has an `export_chats` tool. It saves the 
 
 ```bash
 curl -H "Authorization: Bearer $CHATTERMATE_TOKEN" \
-  "https://api.chattermate.chat/api/v1/chats/export?format=csv&date_from=2026-12-01T00:00:00Z" \
+  "https://api.chattermate.chat/api/v1/enterprise/inbox/export?format=csv&date_from=2026-12-01T00:00:00Z" \
   -o conversations.csv
 ```
 
