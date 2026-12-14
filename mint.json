@@ -57,6 +57,7 @@
         "features/workflow-builder",
         "features/knowledge-base",
         "features/help-center",
+        "features/help-center-signed-in-access",
         "features/mcp-tools",
         "features/testing",
         "features/widget",

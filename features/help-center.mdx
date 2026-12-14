@@ -92,6 +92,9 @@ Visitors get:
 - **Article pages** with clean, shareable URLs, a breadcrumb trail, related articles and a **"Was this helpful?"** vote.
 - The embedded **chat widget** when they need a human.
 
+Want it private to your own customers and staff? Switch **Who can view** to
+[Signed-in visitors only](/features/help-center-signed-in-access) and your app signs each visitor in.
+
 ## SEO
 
 Every page is server-rendered, so search engines and AI answer engines see your full content
@@ -183,6 +186,9 @@ chattermate help-center logo set ./logo.png
 # Connect a custom domain and verify it
 chattermate help-center domain set help.acme.com
 chattermate help-center domain verify
+
+# Only visitors your app signs in (see "Signed-in visitors only")
+chattermate help-center access set --mode jwt --login-url https://app.acme.com/help-login
 ```
 
 ## Next steps
