@@ -48,6 +48,7 @@
               "features/roles",
               "features/single-sign-on",
               "features/chat-management",
+              "features/export-conversations",
               "features/customer-memory",
               "features/jira-integration",
               "features/shopify",
