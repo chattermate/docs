@@ -453,6 +453,11 @@ Every command supports a `--json` flag for machine-readable output, making the C
     chattermate help-center domain status
     chattermate help-center domain verify
 
+    # Signed-in visitors only: your app signs each visitor in
+    chattermate help-center access rotate-secret
+    chattermate help-center access set --mode jwt --login-url https://app.acme.com/help-login
+    chattermate help-center access show
+
     # Track a background import
     chattermate help-center jobs list
     ```
@@ -483,7 +488,7 @@ Every command supports a `--json` flag for machine-readable output, making the C
 | `chattermate mcp-tools list\|on\|off` | List [MCP connectors](/features/mcp-tools), and switch one on or off |
 | `chattermate lead-capture show\|set` | Show/configure an agent's lead capture (Pro) |
 | `chattermate ai setup\|show` | Set/show the org's AI model (defaults to the free ChatterMate model) |
-| `chattermate help-center faq\|import\|configure\|logo\|domain\|jobs` | Manage the public [help center](/features/help-center) — FAQs, imports, branding, custom domain (Pro) |
+| `chattermate help-center faq\|import\|configure\|logo\|domain\|access\|jobs` | Manage the public [help center](/features/help-center) — FAQs, imports, branding, custom domain, [who can view](/features/help-center-signed-in-access) (Pro) |
 
 ## Configuration & environment
 

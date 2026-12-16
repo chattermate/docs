@@ -34,6 +34,7 @@
               "features/workflow-builder",
               "features/knowledge-base",
               "features/help-center",
+              "features/help-center-signed-in-access",
               "features/ai-ticketing",
               "features/mcp-tools",
               "features/testing",

@@ -1,0 +1,219 @@
+---
+title: 'Help Center: signed-in visitors only'
+description: 'Keep your ChatterMate help center private to your own users and staff. Your app signs each visitor in with a short-lived JWT; copy-paste examples in Node, Python and PHP.'
+---
+
+# Signed-in visitors only
+
+By default your [help center](/features/help-center) is public. Switch it to **Signed-in visitors
+only** and only people your own app vouches for can read it: your customers who are logged in to
+your product, and your support staff. Nobody needs a ChatterMate account, and search engines never
+list it.
+
+It works like the single sign-on you may know from Zendesk or Intercom: your server signs a
+short-lived token (a JWT) with a secret you share with ChatterMate.
+
+## How it works
+
+<Steps>
+  <Step title="A visitor opens your help center">
+    Without a session, ChatterMate sends them to **your login URL** with `?return_to=` set to the
+    page they wanted, for example `https://app.acme.com/help-login?return_to=/a/reset-password`.
+  </Step>
+  <Step title="Your app signs them in">
+    If they aren't logged in to your app yet, log them in as you normally would. Then your server
+    signs a token with the shared secret and redirects the browser to your help center's
+    **sign-in URL**: `https://<your help center>/access/jwt?token=…&return_to=…`.
+  </Step>
+  <Step title="ChatterMate lets them in">
+    ChatterMate checks the token, starts a session for that visitor and takes them to the page they
+    asked for. They stay signed in for the session length you choose (8 hours by default).
+  </Step>
+</Steps>
+
+## Turn it on
+
+In the dashboard, open **Help center → Customization → Who can view**:
+
+1. Choose **Signed-in visitors only**.
+2. Click **Generate secret** and copy it. It is shown **once**; store it on your server, for
+   example as `CHATTERMATE_HELP_CENTER_SECRET`.
+3. Enter **your login URL**: the page in your app that signs visitors in to the help center (the
+   examples below).
+4. Copy the **Sign-in URL for your server** that the panel shows. Your server redirects to it.
+5. Pick how long visitors stay signed in, then click **Turn on signed-in access**.
+
+<Note>
+  On ChatterMate Cloud this depends on your plan. On the community edition it is always available.
+</Note>
+
+## The token
+
+Sign it with **HS256** and your shared secret. ChatterMate reads these claims:
+
+| Claim | Required | What it is |
+|---|---|---|
+| `email` | Yes | The visitor's email address. |
+| `name` | No | Their display name. |
+| `external_id` | No | Their id in your app. |
+| `iat` | Yes | Issued at, in seconds since the epoch. |
+| `exp` | Yes | Expiry, **at most 5 minutes** after `iat`. Two minutes is plenty. |
+| `jti` | Yes | A unique id. Each token works **once**. |
+
+ChatterMate allows 60 seconds of clock difference between your server and ours. Extra claims are
+ignored.
+
+Pass `return_to` back exactly as you received it. ChatterMate only ever redirects to a page on the
+help center itself, so a tampered `return_to` can't send anyone elsewhere.
+
+## Examples
+
+Each example is the handler behind your login URL. It assumes the visitor is already logged in to
+your app; if not, send them through your normal login first and back to this URL, keeping
+`return_to`.
+
+<CodeGroup>
+
+```js Node (Express)
+// npm install jsonwebtoken
+import express from 'express'
+import jwt from 'jsonwebtoken'
+import { randomUUID } from 'node:crypto'
+
+const HELP_CENTER = 'https://acme.help.chattermate.chat' // your help center's address
+const SECRET = process.env.CHATTERMATE_HELP_CENTER_SECRET
+
+const app = express()
+
+app.get('/help-login', requireLogin, (req, res) => {
+  const token = jwt.sign(
+    { email: req.user.email, name: req.user.name, external_id: String(req.user.id) },
+    SECRET,
+    { algorithm: 'HS256', expiresIn: '2m', jwtid: randomUUID() }, // sets iat, exp and jti
+  )
+  const returnTo = typeof req.query.return_to === 'string' ? req.query.return_to : '/'
+  res.redirect(`${HELP_CENTER}/access/jwt?${new URLSearchParams({ token, return_to: returnTo })}`)
+})
+```
+
+```python Python (Flask)
+# pip install PyJWT
+import os
+import time
+import uuid
+from urllib.parse import urlencode
+
+import jwt
+from flask import Flask, redirect, request
+from flask_login import current_user, login_required
+
+HELP_CENTER = "https://acme.help.chattermate.chat"  # your help center's address
+SECRET = os.environ["CHATTERMATE_HELP_CENTER_SECRET"]
+
+app = Flask(__name__)
+
+
+@app.get("/help-login")
+@login_required
+def help_login():
+    now = int(time.time())
+    token = jwt.encode(
+        {
+            "email": current_user.email,
+            "name": current_user.name,
+            "external_id": str(current_user.id),
+            "iat": now,
+            "exp": now + 120,
+            "jti": uuid.uuid4().hex,
+        },
+        SECRET,
+        algorithm="HS256",
+    )
+    query = urlencode({"token": token, "return_to": request.args.get("return_to", "/")})
+    return redirect(f"{HELP_CENTER}/access/jwt?{query}")
+```
+
+```php PHP
+<?php
+// composer require firebase/php-jwt
+require __DIR__ . '/vendor/autoload.php';
+
+use Firebase\JWT\JWT;
+
+const HELP_CENTER = 'https://acme.help.chattermate.chat'; // your help center's address
+
+session_start();
+if (empty($_SESSION['user'])) {
+    header('Location: /login?next=' . urlencode($_SERVER['REQUEST_URI']));
+    exit;
+}
+
+$user = $_SESSION['user'];
+$now = time();
+$token = JWT::encode([
+    'email' => $user['email'],
+    'name' => $user['name'],
+    'external_id' => (string) $user['id'],
+    'iat' => $now,
+    'exp' => $now + 120,
+    'jti' => bin2hex(random_bytes(16)),
+], getenv('CHATTERMATE_HELP_CENTER_SECRET'), 'HS256');
+
+$query = http_build_query(['token' => $token, 'return_to' => $_GET['return_to'] ?? '/']);
+header('Location: ' . HELP_CENTER . '/access/jwt?' . $query);
+exit;
+```
+
+</CodeGroup>
+
+<Tip>
+  Prefer not to put the token in a URL? Have your page auto-submit a form instead:
+  `POST https://<your help center>/access/jwt` with `token` and `return_to` as form fields.
+</Tip>
+
+## Your help center's address
+
+Use the address visitors actually open: `https://{your-slug}.help.chattermate.chat`, your
+[custom domain](/features/help-center#custom-domain) once it is verified, or on a self-hosted
+install `https://your-app.com/help/{your-slug}`. The sign-in URL in **Customization** always shows
+the right one. A session belongs to one address, so a visitor who uses both your custom domain and
+the `help.chattermate.chat` address signs in on each.
+
+## Staff
+
+Your team doesn't need an account in your app. **View public help center** and **Open help center**
+in the dashboard sign the staff member in directly.
+
+## What changes when it's on
+
+- Every page, the **Ask AI** box and the **"Was this helpful?"** vote need a session.
+- Pages are sent with `Cache-Control: private, no-store` and `noindex`, `robots.txt` disallows
+  everything and there is no `sitemap.xml`.
+- Switching back to **Anyone** makes the help center public again straight away.
+
+## Rotate the secret
+
+Click **Rotate** next to the secret (or run `chattermate help-center access rotate-secret`). The old
+secret stops working at once: every visitor is signed out and tokens signed with it are refused.
+Update your server with the new value.
+
+## Troubleshooting
+
+| The visitor sees | Why |
+|---|---|
+| *This sign-in link is invalid or has expired.* | Wrong secret (rotated?), not HS256, `exp` already past, or the token lives longer than 5 minutes. |
+| *This sign-in link is not valid yet.* | `iat` is in the future: check the clock on the server that signs tokens. |
+| *This sign-in link has already been used.* | The same `jti` came twice. Make a fresh token for every sign-in. |
+| *This sign-in link has no email address.* | The `email` claim is missing. |
+| *This help center is private* | It is signed-in only but has no login URL yet. |
+
+## Manage it from the CLI
+
+```bash
+chattermate help-center access rotate-secret          # prints the secret once
+chattermate help-center access set --mode jwt --login-url https://app.acme.com/help-login
+chattermate help-center access set --session-hours 24
+chattermate help-center access show
+chattermate help-center access open-link              # a one-time link that signs you in
+chattermate help-center access set --mode public      # back to public
+```
