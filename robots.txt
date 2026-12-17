@@ -4,4 +4,5 @@ Disallow: /cdn-cgi/
 Allow: /_next/image
 Disallow: /_next/
 Disallow: /mintlify-assets/
+Disallow: /_mintlify/assets/
 Sitemap: https://docs.chattermate.chat/sitemap.xml
