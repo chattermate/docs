@@ -36,7 +36,7 @@ It runs the frontend, the backend with its three workers, PostgreSQL with pgvect
     Coolify generates everything else: the database password, the secret keys and a URL for each public service.
   </Step>
   <Step title="Add your domains">
-    Edit the **frontend** and **backend** services and replace the generated domains with yours, for example `https://chat.example.com` for the frontend and `https://api.chat.example.com:8000` for the backend. The `:8000` tells Coolify's proxy which container port to use; visitors still use plain HTTPS. Coolify issues the certificates.
+    Edit the **frontend** and **backend** services and replace the generated domains with yours, for example `https://chat.example.com` for the frontend and `https://api.chat.example.com` for the backend. Coolify sends the backend's traffic to container port 8000 by itself, because the compose file names that port. On older Coolify versions without that, write the backend domain as `https://api.chat.example.com:8000`; visitors still use plain HTTPS. Coolify issues the certificates.
   </Step>
   <Step title="Deploy and sign up">
     Deploy. The first start takes a few minutes while the backend runs migrations and downloads its embedding model. Then open the frontend domain, create the admin account, add your AI key and create an agent.
