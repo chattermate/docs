@@ -211,6 +211,10 @@ model inference in your own infrastructure too, configure the **OpenAI-compatibl
 provider and give ChatterMate the base URL of your own endpoint — Ollama, vLLM, or
 llama.cpp locally, or a gateway such as OpenRouter or LiteLLM.
 
+For a local server (Ollama, llama.cpp, LM Studio) also set
+`JSON_TOOL_OUTPUT_PROVIDERS=OPENAI_COMPATIBLE` in `backend/.env`. Without it the model never
+searches your knowledge base.
+
 <Card title="Self-hosted and gateway models" icon="server" href="/deployment/self-hosted-models">
   Worked setups, Docker networking, and the tool-calling caveats
 </Card>
