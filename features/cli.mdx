@@ -405,13 +405,18 @@ Every command supports a `--json` flag for machine-readable output, making the C
       --welcome-title "Hi there!" \
       --quick-action "Pricing" --quick-action "Book a demo" \
       --collect-email
+
+    # Widget language (Growth and Pro): list the codes, then set one
+    chattermate customization languages
+    chattermate customization set <agent-id> --language fr
+    chattermate customization set <agent-id> --language auto   # each visitor's browser language
     ```
     Options include colors (`--accent`, `--background`, `--bubble`, `--text`,
     `--icon-color`), design theme `--style` (`CHATBOT`, `ASK_ANYTHING`, `GLASS`,
     `TERMINAL`, `PLAYFUL`, `CALM_MINT`, `AURORA`, `SUNRISE`), `--position`
     (`FLOATING`/`FIXED`), `--font`, `--custom-css`, welcome title/subtitle/message,
-    `--quick-action`, `--initiation-message`, `--show-citations` and
-    `--collect-email`. Only the options you pass change — the rest keep their
+    `--quick-action`, `--initiation-message`, `--show-citations`,
+    `--collect-email` and `--language`. Only the options you pass change — the rest keep their
     current values. See [Chat customization](/features/ai-customization).
 
     Text limits: welcome title ≤ 100, subtitle ≤ 250, message ≤ 500, and each
@@ -477,7 +482,7 @@ Every command supports a `--json` flag for machine-readable output, making the C
 | `chattermate token list` | List your tokens |
 | `chattermate token revoke <id>` | Revoke a token |
 | `chattermate agent list\|get\|create\|update` | Manage AI agents (including `--transfer-to-human` / `--ask-for-rating`) |
-| `chattermate customization show\|set` | Show/configure an agent's chat widget appearance |
+| `chattermate customization show\|set\|languages` | Show/configure an agent's chat widget appearance |
 | `chattermate workflow get\|create\|update\|nodes\|set-nodes` | Manage workflows |
 | `chattermate knowledge add-file\|add-url\|list\|link\|unlink\|status` | Manage knowledge sources (local PDFs or URLs) |
 | `chattermate widget create\|list\|domains` | Create/list embeddable widgets, and set the sites each may run on |
