@@ -48,6 +48,7 @@
               "features/human-agents",
               "features/roles",
               "features/single-sign-on",
+              "features/company-sign-in",
               "features/chat-management",
               "features/export-conversations",
               "features/customer-memory",

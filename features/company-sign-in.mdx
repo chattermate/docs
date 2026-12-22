@@ -1,0 +1,67 @@
+---
+title: 'Company Sign-In with Microsoft Entra ID'
+description: 'Let your team sign in to ChatterMate Cloud with your own Microsoft Entra ID: verify your email domain, test it, and optionally require Microsoft sign-in for everyone on it.'
+---
+
+# Company Sign-In with Microsoft Entra ID
+
+On the **Pro** plan, your team can sign in to ChatterMate Cloud with your company's own **Microsoft Entra ID** (formerly Azure AD). When someone types an address on your domain on the [login page](https://app.chattermate.chat/login), the password box and the other buttons give way to **Continue with Microsoft**, and the sign-in runs through your directory.
+
+Only owners and admins (the **Manage organization** permission) can set it up. It lives in **Settings → Organization → Company sign-in**.
+
+## Set it up
+
+<Steps>
+  <Step title="Add your directory">
+    Copy your **Tenant ID** from the **Overview** page of the [Microsoft Entra admin center](https://entra.microsoft.com/) and click **Set up**. The directory can't be changed later; to use another one, remove company sign-in and set it up again.
+  </Step>
+  <Step title="Verify your email domains">
+    Add each domain your team's addresses use, such as `acme.com`. For each one, publish the **TXT record** shown at your DNS provider, then click **Check record**. DNS changes can take up to an hour to show.
+
+    Public email services such as Gmail or Outlook.com can't be used.
+  </Step>
+  <Step title="Test it">
+    Click **Sign in with Microsoft** and sign in with your own Microsoft account. Your ChatterMate address must be on one of the verified domains. This first sign-in turns company sign-in on, and from then on the login page offers it to everyone on your domains.
+  </Step>
+</Steps>
+
+<Tip>
+If Microsoft says **Need admin approval**, your organization only lets admins approve new apps. A Microsoft Entra admin can approve ChatterMate for everyone from that screen, or under **Enterprise applications** in the admin center.
+</Tip>
+
+Team members still need to be [invited](/features/organization) first. Company sign-in never adds people to your team, and a Microsoft account only signs in as the team member with the same address.
+
+You can also change the button's text, for example to **Continue with Acme SSO**.
+
+## Require Microsoft sign-in
+
+Once the test sign-in is done, you can turn on **Require Microsoft sign-in**. Then team members with an address on your verified domains:
+
+- can't sign in with a password or Google,
+- are signed out of sessions they opened another way,
+- sign in again every 12 hours, so someone you disable in Microsoft Entra ID loses access the same day.
+- can't use [personal access tokens](/features/cli) for the CLI or API.
+
+Admins can always still use their password, so a problem on the Microsoft side can never lock you out. Team members on other domains, such as contractors, sign in as before.
+
+<Note>
+To limit who in your directory can sign in at all, turn on **Assignment required** for ChatterMate under **Enterprise applications → Properties** in the Microsoft Entra admin center, and assign the users or groups who should have access.
+</Note>
+
+## On another plan
+
+Company sign-in is on the Pro plan. If your organization moves to another plan, it switches off: the login page stops offering it, nobody is required to use it, and your team signs in as before. Your setup is kept, so it comes back as it was if you return to Pro. You can still edit or remove it at any time.
+
+## From the CLI
+
+The same setup is available in the [`chattermate` CLI](/features/cli):
+
+```bash
+chattermate sso setup --tenant-id <directory-id>
+chattermate sso domain add acme.com      # prints the TXT record to publish
+chattermate sso domain verify acme.com
+chattermate sso show
+chattermate sso require on
+```
+
+The test sign-in is done in the dashboard.
