@@ -1,0 +1,61 @@
+---
+title: 'Live Sessions'
+description: 'Customers share their screen in the chat, and your AI agent sees it, explains the fix and watches until it is done. A monthly add-on for Growth and Pro.'
+---
+
+# Live Sessions
+
+In a live session, your customer shares their screen in the chat widget and says what's wrong. Your AI agent looks at the screen, tells them what to do next, and keeps watching while they do it.
+
+<Note>
+Live sessions are a monthly add-on for paid **Growth** and **Pro** plans on ChatterMate Cloud. See [Plan add-ons](/features/plan-add-ons).
+</Note>
+
+## Turning it on
+
+1. Add **Live sessions** to your plan in **Settings** > **Subscription**. If your store pays through Shopify, add it on the **Plans** page of the ChatterMate app in Shopify.
+2. Every agent offers live sessions from then on. To change that for one agent, open it with **Configure**, go to the **Live sessions** tab and turn off **Offer live sessions with this agent**.
+
+There's no new code to add to your site.
+
+## What your customer sees
+
+1. A **Start live session** button appears above the message box.
+2. They click it, and the browser asks what to share: a tab, a window or the whole screen. It may also ask to use the microphone.
+3. They say what's wrong, or type it. The agent's replies appear in the chat and are read aloud.
+4. The agent keeps watching. When they finish a step or something goes wrong, it speaks up without being asked.
+5. **Mute** turns the microphone off. **End** stops the session.
+
+The agent can see the screen but can't click anything on it. To let the agent do steps in your app, use [In-app actions](/features/in-app-actions).
+
+## Messages
+
+Each time the agent looks at the screen, it uses **10 messages** from your monthly limit. It looks when the customer asks something, and again when the screen changes and settles.
+
+When you run out of messages, live sessions pause until your messages reset or you [add more](/features/plan-add-ons).
+
+## Browsers and devices
+
+| Where | Live sessions |
+| --- | --- |
+| Chrome, Edge, Firefox and Safari on a computer | Yes |
+| Phones and tablets | No. The button doesn't show, and the chat works as usual |
+
+Talking needs a browser with speech recognition, such as Chrome, Edge or Safari. In other browsers, customers share the screen and type.
+
+## Privacy
+
+- The browser asks the customer every time, and they choose what to share.
+- Screen images and voice clips are held for seconds while the session runs. They aren't saved with the conversation, which keeps the words only.
+- Images and voice are sent to OpenAI's API to be read.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The Start live session button doesn't show">
+    Check that the add-on is on in **Settings** > **Subscription**, that the agent offers it on its **Live sessions** tab, and that you have messages left this month. The button never shows on phones.
+  </Accordion>
+  <Accordion title="The browser blocks sharing or the microphone on my site">
+    Your site may send a `Permissions-Policy` header that turns them off. Allow `display-capture` and `microphone` for `https://widget.chattermate.chat`. If you added the widget with your own iframe, give it `allow="display-capture; microphone"`.
+  </Accordion>
+</AccordionGroup>
