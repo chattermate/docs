@@ -7,6 +7,8 @@ description: 'Let your team sign in to ChatterMate Cloud with your own Microsoft
 
 On the **Pro** plan, your team can sign in to ChatterMate Cloud with your company's own **Microsoft Entra ID** (formerly Azure AD). When someone types an address on your domain on the [login page](https://app.chattermate.chat/login), the password box and the other buttons give way to **Continue with Microsoft**, and the sign-in runs through your directory.
 
+Google sign-in isn't offered for your domains, even after someone clicks **Use password instead**.
+
 Only owners and admins (the **Manage organization** permission) can set it up. It lives in **Settings → Organization → Company sign-in**.
 
 ## Set it up
@@ -42,7 +44,7 @@ Once the test sign-in is done, you can turn on **Require Microsoft sign-in**. Th
 - sign in again every 12 hours, so someone you disable in Microsoft Entra ID loses access the same day.
 - can't use [personal access tokens](/features/cli) for the CLI or API.
 
-Admins can always still use their password, so a problem on the Microsoft side can never lock you out. Team members on other domains, such as contractors, sign in as before.
+The login page then shows only your company button for addresses on your domains, with a small **Admin sign-in** link instead of **Use password instead**. Admins can always still use their password, so a problem on the Microsoft side can never lock you out. Team members on other domains, such as contractors, sign in as before.
 
 <Note>
 To limit who in your directory can sign in at all, turn on **Assignment required** for ChatterMate under **Enterprise applications → Properties** in the Microsoft Entra admin center, and assign the users or groups who should have access.
