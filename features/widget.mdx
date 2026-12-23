@@ -372,6 +372,7 @@ out; it is not a way to switch visitors — use `identify()` for that.
 | `unread` | The unread agent-message count changes | `count` (number) |
 | `chatCreated` | A new conversation starts — the visitor used **New chat**, or this is their first of the visit | `{ sessionId, authenticated }` |
 | `identityExpired` | The token the widget was identified with has run out and cannot be renewed | — |
+| `menuSelect` | The visitor picked a [header menu](#header-menu) option set to **Tell your page** | `{ name }` |
 
 ```javascript
 ChatterMate.on('ready', () => console.log('widget ready'));
@@ -382,6 +383,10 @@ ChatterMate.on('unread', (count) => {
 
 ChatterMate.on('chatCreated', ({ sessionId, authenticated }) => {
   if (!authenticated) console.warn('new chat started as an anonymous visitor');
+});
+
+ChatterMate.on('menuSelect', ({ name }) => {
+  if (name === 'remote_assistance') openRemoteSession();
 });
 ```
 
@@ -440,6 +445,7 @@ What visitors get in the chat:
 - **Orders** — order and ticket cards with status and delivery. The agent can look up an order by its number, or check the visitor's email with a 6-digit code and list their orders.
 - **Signed-in Shopify customers** — a customer signed in to your store chats as themselves.
 - **New chat** — ends the current chat and starts a fresh one. Hidden while a teammate is handling the chat.
+- **Header menu** — your own options behind a **More options** button in the header. See [Header menu](#header-menu).
 - **Files** — visitors can attach images and documents. See [File Attachments](/features/file-attachments).
 
 ### Language
@@ -455,6 +461,22 @@ Everything the visitor reads changes with it: the launcher, header and status li
 
 On Free and Starter the widget is in English; a language saved before a downgrade comes back when you upgrade. Self-hosted community installs show the widget in English.
 
+### Header menu
+
+On **Growth** and **Pro**, you can add up to six options to the chat header. They sit behind a **More options** button next to minimize. Open the agent, go to **Chat Customization → Header menu**, add your options and save. **Load defaults** adds *Talk to a human*, *Help Center* and *Close chat*.
+
+Each option has a name and does one of these:
+
+| Option | What the visitor gets |
+| --- | --- |
+| **Send a message** | Your message, or the option's name, is sent as if the visitor typed it, and the agent answers. Use it for *Talk to a human* or *Report an issue*. |
+| **Open the help center** | Your [help center](/features/help-center) in a new tab. Shown while it is public. |
+| **Close the chat** | Asks first, then ends the chat and starts a new one. Shown once there is a chat, and hidden while a teammate is handling it. |
+| **Open a link** | An `https://` address in a new tab. |
+| **Tell your page** | Nothing in the chat. Your page gets the [`menuSelect`](#events) event with the name you gave, and does the rest, such as starting a remote-support session. |
+
+With no options, the header has no menu button. You can also set the menu from the [CLI](/features/cli) with `chattermate customization set <agent> --menu-item "message:Talk to a human"`.
+
 ### Features by plan
 
 On ChatterMate Cloud, each widget feature comes with a plan. Each plan includes everything in the plans above it.
@@ -462,7 +484,7 @@ On ChatterMate Cloud, each widget feature comes with a plan. Each plan includes 
 | Plan | Widget features |
 | --- | --- |
 | **Free** | Answers, handover to your team, product cards with *View product*, order lookup by order number |
-| **Growth** | Quick actions, your conversations, follow-up questions, greeting messages, your own [offline message](/features/ai-customization#offline-message), suggested for this page, **Add to cart** and the cart bar, *My orders* after an email check, AI titles for past chats, the widget in another [language](#language) |
+| **Growth** | Quick actions, your conversations, follow-up questions, greeting messages, your own [offline message](/features/ai-customization#offline-message), suggested for this page, **Add to cart** and the cart bar, *My orders* after an email check, AI titles for past chats, the widget in another [language](#language), the [header menu](#header-menu) |
 | **Pro** | Signed-in Shopify customers, past chats from the visitor's other browsers after an email check |
 
 On a lower plan the dashboard locks those settings with an upgrade prompt and the widget stops showing them. Anything you saved stays saved and comes back when you upgrade.
