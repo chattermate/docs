@@ -1,6 +1,6 @@
 ---
 title: 'Shopify'
-description: 'Connect ChatterMate to Shopify: the AI agent tracks orders, answers product questions and sends back-in-stock emails, and your team refunds and cancels orders.'
+description: 'Connect ChatterMate to Shopify: the AI agent tracks orders, answers product questions, opens the chat with your products and sends back-in-stock emails, and your team refunds and cancels orders.'
 ---
 
 # Shopify
@@ -21,6 +21,49 @@ The Shopify app is part of ChatterMate Cloud. Plans bought through the app are b
 - **Product answers.** It searches your catalogue from the customer's own words, shows product cards in the website widget and says when an item is sold out. On Growth, customers add to the cart from the card.
 - **Orders by email.** On Growth, a customer confirms their email with a code and sees their recent orders without an order number.
 - **Handing over.** Refunds, damaged items and anything it can't do go to your team with the whole conversation.
+
+## Products in chat
+
+On **Pro**, the chat opens with products from your store. A shopper picks one, taps a question about it or types their own, and can add it to the cart without leaving the chat.
+
+<Frame>
+  <img src="/images/shopify-products-in-chat.webp" alt="A store's home page with the chat open on Pick one and ask about it: the Roll-Top Canvas Backpack at $148.00 with the note Fits a 15-inch laptop, two more products beside it, and the questions Will it fit my laptop? and What goes with it?" />
+</Frame>
+
+Turn it on in the ChatterMate app in Shopify, under **Customize → Products in chat**:
+
+| Setting | What it does |
+| --- | --- |
+| **Your picks** | Up to 3 products to show first, each with an optional short note such as *Runs large*. Best sellers fill the rest |
+| **On a product page** | Shows that product first, then what goes with it |
+| **On the cart page** | Shows what goes with the cart, and questions about the order |
+| **When a shopper comes back** | Shows what they looked at before, if they allowed cookies |
+| **Let AI write questions for each product** | Writes the questions from the product's description and your knowledge. You can change them |
+| **Suggest more often** | Products the assistant shows higher when they match what a shopper wants |
+| **Never suggest** | Products it leaves out of its suggestions. Shoppers who ask for one by name still get it |
+
+<Frame>
+  <img src="/images/shopify-products-settings.webp" alt="The Products in chat settings in the ChatterMate Shopify app: the switch is on, three products are picked, the first with the note Fits a 15-inch laptop, and a live preview shows the chat" />
+</Frame>
+
+**See results** lists, for the last 30 days, the products shoppers were shown, asked about and added to the cart.
+
+<Frame>
+  <img src="/images/shopify-product-answer.webp" alt="A backpack's product page with the chat open: the shopper asked Will it fit my laptop?, the assistant answered that the padded sleeve fits a laptop up to 15 inches, and a product card offers Add to cart" />
+</Frame>
+
+### Sales nudges
+
+**Sales nudges** is a [monthly add-on](/features/plan-add-ons) for Pro. It shows a small card by the chat button:
+
+- **Help a shopper who goes quiet on a product.** After 45 seconds without a scroll or tap, or the time you choose from 20 to 180 seconds, the card answers one of the product's questions and offers another.
+- **Offer a coupon to a shopper who may be leaving.** Only after they have been to the cart page. Create the code under **Discounts** in your Shopify admin first, then enter the code, what it takes off and the smallest cart it needs.
+
+A shopper sees at most one card in a visit, none for a day after closing one, and the coupon once a month. A card never opens the chat by itself.
+
+### The Postcard chat style
+
+**Postcard** is a short, wide chat window that leaves most of your page in view and grows as the conversation does. Stores that connect now start with it. To change the style, open your agent and go to **Chat Customization → Chat Design**. It's on every plan, with or without Products in chat.
 
 ## Orders in the inbox
 
