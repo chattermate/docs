@@ -28,6 +28,7 @@
             "pages": [
               "features/organization",
               "features/billing-invoices",
+              "features/plan-add-ons",
               "features/email-settings",
               "features/ai-configuration",
               "features/ai-customization",
@@ -42,6 +43,7 @@
               "features/widget-apps",
               "features/in-app-actions",
               "features/journeys",
+              "features/live-sessions",
               "features/lead-capture",
               "features/authentication",
               "features/file-attachments",
