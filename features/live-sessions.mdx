@@ -14,13 +14,27 @@ Live sessions are a monthly add-on for paid **Growth** and **Pro** plans on Chat
 ## Turning it on
 
 1. Add **Live sessions** to your plan in **Settings** > **Subscription**. If your store pays through Shopify, add it on the **Plans** page of the ChatterMate app in Shopify.
-2. Every agent offers live sessions from then on. To change that for one agent, open it with **Configure**, go to the **Live sessions** tab and turn off **Offer live sessions with this agent**.
+2. Every agent offers live sessions from then on, when a chat needs one. To change that for one agent, open it with **Configure** and go to the **Live sessions** tab.
 
 There's no new code to add to your site.
 
+## When and where it's offered
+
+Each agent's **Live sessions** tab has these settings:
+
+| Setting | What it does |
+| --- | --- |
+| **Offer live sessions with this agent** | Turns live sessions on or off for the agent |
+| **When the chat needs it** | The default. The agent offers one when a customer is stuck on something on their screen, or asks to show you |
+| **Offer it when…** | Your own words for when to offer one, such as "The customer can't connect their store, or an import fails" |
+| **Always** | Customers can start one at any time |
+| **Only on these websites** | Offers live sessions only on the sites you add. Leave it empty for every site with your widget |
+
+For websites, `example.com` also covers `www.example.com`. Use `*.example.com` for all its subdomains.
+
 ## What your customer sees
 
-1. A **Start live session** button appears above the message box.
+1. When the agent offers a live session, a **Start live session** button appears above the message box. If you chose **Always**, it's there from the start.
 2. They click it, and the browser asks what to share: a tab, a window or the whole screen. It may also ask to use the microphone.
 3. They say what's wrong, or type it. The agent's replies appear in the chat and are read aloud.
 4. The agent keeps watching. When they finish a step or something goes wrong, it speaks up without being asked.
@@ -33,6 +47,8 @@ The agent can see the screen but can't click anything on it. To let the agent do
 Each time the agent looks at the screen, it uses **10 messages** from your monthly limit. It looks when the customer asks something, and again when the screen changes and settles.
 
 When you run out of messages, live sessions pause until your messages reset or you [add more](/features/plan-add-ons).
+
+The agent looks at one visitor's screen up to 40 times a day. After that, the chat works as usual until the next day.
 
 ## Browsers and devices
 
@@ -53,7 +69,7 @@ Talking needs a browser with speech recognition, such as Chrome, Edge or Safari.
 
 <AccordionGroup>
   <Accordion title="The Start live session button doesn't show">
-    Check that the add-on is on in **Settings** > **Subscription**, that the agent offers it on its **Live sessions** tab, and that you have messages left this month. The button never shows on phones.
+    By default the button shows only once the agent offers a live session. To show it all the time, choose **Always** on the agent's **Live sessions** tab. Also check that the add-on is on in **Settings** > **Subscription**, that the site is one you allowed, and that you have messages left this month. The button never shows on phones.
   </Accordion>
   <Accordion title="The browser blocks sharing or the microphone on my site">
     Your site may send a `Permissions-Policy` header that turns them off. Allow `display-capture` and `microphone` for `https://widget.chattermate.chat`. If you added the widget with your own iframe, give it `allow="display-capture; microphone"`.
