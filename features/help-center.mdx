@@ -63,6 +63,19 @@ publishing:
   </Accordion>
 </AccordionGroup>
 
+### Add a video
+
+Videos that play in articles are on the **Pro** plan and up. Click **Insert video** in the article editor and paste a link. Readers play the video on the page, and nothing starts by itself.
+
+- **YouTube** and **Vimeo** links, including unlisted Vimeo videos
+- Direct **https** links to an **MP4**, **WebM** or **MOV** file
+
+Give the video a title that says what it shows; screen readers read it out. Any other link is offered as a normal link, with a note saying why it can't play. **Preview** shows the article as readers will see it.
+
+Importing articles from a URL keeps their YouTube, Vimeo and direct video files. Pasted `<iframe>` code is removed, so use the video's link instead.
+
+On other plans a video in an article shows as a link. If you move to a lower plan, your articles stay up with their videos as links, and the players come back when you return to Pro.
+
 Imports and generation run in the **background** — you'll be notified when they finish. Then
 review: edit answers (Markdown supported), organize categories, and **publish** the ones you want
 live. Bulk-select to publish, unpublish, or delete many at once.
@@ -184,6 +197,9 @@ chattermate help-center faq create --question "How do I reset my password?" \
 
 # Import an existing help center as articles (no AI)
 chattermate help-center import url https://help.acme.com --mode articles
+
+# Get the line that adds a video to an article (Pro plan and up)
+chattermate help-center faq video https://www.youtube.com/watch?v=VIDEO_ID --title "Set up in two minutes"
 
 # Brand the site and add your logo
 chattermate help-center configure --title "Acme Help" --brand-color "#4338CA" --enable

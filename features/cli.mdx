@@ -410,13 +410,16 @@ Every command supports a `--json` flag for machine-readable output, making the C
     chattermate customization languages
     chattermate customization set <agent-id> --language fr
     chattermate customization set <agent-id> --language auto   # each visitor's browser language
+
+    # Images and videos from the source page in AI answers (Pro plan and up)
+    chattermate customization set <agent-id> --answer-media
     ```
     Options include colors (`--accent`, `--background`, `--bubble`, `--text`,
     `--icon-color`), design theme `--style` (`CHATBOT`, `ASK_ANYTHING`, `GLASS`,
     `TERMINAL`, `PLAYFUL`, `CALM_MINT`, `AURORA`, `SUNRISE`), `--position`
     (`FLOATING`/`FIXED`), `--font`, `--custom-css`, welcome title/subtitle/message,
     `--quick-action`, `--initiation-message`, `--show-citations`,
-    `--collect-email` and `--language`. Only the options you pass change — the rest keep their
+    `--answer-media`, `--collect-email` and `--language`. Only the options you pass change — the rest keep their
     current values. See [Chat customization](/features/ai-customization).
 
     Text limits: welcome title ≤ 100, subtitle ≤ 250, message ≤ 500, and each
@@ -444,6 +447,9 @@ Every command supports a `--json` flag for machine-readable output, making the C
       --answer "Open **Settings → Security**." --status published
     chattermate help-center faq list --status published
     chattermate help-center faq publish <faq-id> [<faq-id> ...]
+
+    # Print the Markdown line that adds a video to an article (Pro plan and up)
+    chattermate help-center faq video https://vimeo.com/VIDEO_ID --title "Set up in two minutes"
 
     # Import from a URL (qa = AI extraction, articles = crawl as-is) or a PDF
     chattermate help-center import url https://help.acme.com --mode articles
