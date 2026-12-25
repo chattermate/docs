@@ -60,6 +60,7 @@
         "features/help-center-signed-in-access",
         "features/mcp-tools",
         "features/testing",
+        "features/train-your-ai",
         "features/widget",
         "features/widget-apps",
         "features/in-app-actions",
