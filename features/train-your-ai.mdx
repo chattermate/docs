@@ -58,6 +58,15 @@ If you teach a question the agent already has an answer for, you see the current
 | **Taught answers** | Correcting a specific reply, objections, prices and policies that must be exact |
 | [**Knowledge base**](/features/knowledge-base) | Your website, documents and anything longer than a paragraph |
 
+## From the terminal
+
+The [CLI](/features/cli) has the same actions, and so does the [MCP server](/features/mcp-server). You need version 0.16.0 or later.
+
+```bash
+chattermate train add <agent-id> -q "How much is Pro?" -a "Pro is \$49 a month."
+chattermate train list <agent-id>
+```
+
 ## Limits
 
 | Limit | Value |

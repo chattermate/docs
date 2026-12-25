@@ -236,6 +236,19 @@ Every command supports a `--json` flag for machine-readable output, making the C
     ```
   </Accordion>
 
+  <Accordion title="Train your AI" icon="graduation-cap">
+    [Teach an agent](/features/train-your-ai) what to answer. An answer is named by its id or its exact question.
+    ```bash
+    chattermate train add <agent-id> -q "How much is Pro?" -a "Pro is \$49 a month."
+    chattermate train list <agent-id>
+    chattermate train update <agent-id> "How much is Pro?" --answer "Pro is \$59 a month."
+
+    # Switch it off, or delete it
+    chattermate train update <agent-id> "How much is Pro?" --off
+    chattermate train delete <agent-id> "How much is Pro?"
+    ```
+  </Accordion>
+
   <Accordion title="AI model" icon="microchip">
     ```bash
     # New organizations already use the free ChatterMate model by default.
@@ -491,6 +504,7 @@ Every command supports a `--json` flag for machine-readable output, making the C
 | `chattermate customization show\|set\|languages` | Show/configure an agent's chat widget appearance |
 | `chattermate workflow get\|create\|update\|nodes\|set-nodes` | Manage workflows |
 | `chattermate knowledge add-file\|add-url\|list\|link\|unlink\|status` | Manage knowledge sources (local PDFs or URLs) |
+| `chattermate train list\|add\|update\|delete` | [Teach an agent](/features/train-your-ai) what to answer |
 | `chattermate widget create\|list\|domains` | Create/list embeddable widgets, and set the sites each may run on |
 | `chattermate channels list\|slack-threads` | List connected messaging accounts and anything stopping one replying, with [the fix](/features/channels/whatsapp-replies-not-delivered); show or set Slack's [thread per DM](/features/channels/slack#one-thread-per-request-in-direct-messages) |
 | `chattermate email show\|set` | Show or change which ChatterMate [emails](/features/email-settings) reach you (Cloud) |
