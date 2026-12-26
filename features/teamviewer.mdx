@@ -1,0 +1,59 @@
+---
+title: 'Remote Support with TeamViewer'
+description: 'Connect TeamViewer to ChatterMate Cloud, then start a remote support session from a chat: the customer gets the link, you join from your browser.'
+---
+
+# Remote Support with TeamViewer
+
+On the **Pro** plan, a team member can start a TeamViewer session from a chat in the [inbox](/features/chat-management). The customer gets their link in the conversation, and the team member joins from the browser.
+
+## What you need
+
+- A TeamViewer plan with API access: Business, Premium, Corporate or Tensor.
+- An owner or admin in ChatterMate (the **Manage organization** permission) to connect it.
+
+## Connect TeamViewer
+
+<Steps>
+  <Step title="Create a script token in TeamViewer">
+    In TeamViewer, edit your profile, open **Apps & Tokens** and create a script token. Let it **view, create and edit sessions**, and **view your account** so ChatterMate can show whose account is connected. TeamViewer's [API guide](https://www.teamviewer.com/en/global/support/knowledge-base/teamviewer-remote/for-developers/use-the-teamviewer-api/) shows each step.
+  </Step>
+  <Step title="Paste it in ChatterMate">
+    Go to **Settings → Integrations**, click **Connect** on the **TeamViewer** card and paste the token. ChatterMate checks it with TeamViewer before saving it, stores it encrypted, and never shows it again.
+  </Step>
+  <Step title="Choose the group">
+    New sessions go to a TeamViewer group called **ChatterMate**, or the one you name. Share the group in TeamViewer so your team can join its sessions.
+  </Step>
+</Steps>
+
+**Manage** on the card tests the connection, replaces the token or changes the group. **Disconnect** removes the token from ChatterMate; delete it in TeamViewer too to make it useless.
+
+## Start remote support from a chat
+
+1. The customer asks for help from a person, and the AI hands the chat over as usual. The AI never starts a session itself.
+2. Take over the chat, then click **Start remote support** (the monitor icon) at the top of the conversation.
+3. Edit the message if you like and click **Start and send link**. The customer receives it with their TeamViewer link.
+4. Click **Join in browser** once they have opened the link.
+
+Only the person handling the chat can start or join its session. Open the dialog again to get back to the same session, or choose **Send a new link instead**, which also closes the earlier one. If a teammate takes the chat over, they get the running session.
+
+ChatterMate gives TeamViewer the customer's name, when it is known, so you can recognize the session there. Nothing else from the conversation is sent.
+
+## When something is in the way
+
+| You see | What to do |
+| --- | --- |
+| TeamViewer didn't accept the script token | The token is mistyped, expired or deleted. Create a new one and paste it. |
+| TeamViewer refused this token | Give the token the session permissions, and check that your TeamViewer licence includes API access. |
+| TeamViewer needs a new script token | The saved token stopped working. An admin opens **Manage** on the card and pastes a new one. |
+| TeamViewer's request limit is used up for now | TeamViewer limits how many requests your plan can make. Try again later. |
+
+## From the CLI
+
+```bash
+chattermate teamviewer connect --group "Help desk"   # asks for the token
+chattermate teamviewer show
+chattermate teamviewer test
+chattermate teamviewer group "Second line"
+chattermate teamviewer disconnect
+```
