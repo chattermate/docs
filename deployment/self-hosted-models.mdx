@@ -199,10 +199,10 @@ Practical checks after connecting:
 1. Ask something only your knowledge base can answer — confirms tool calling works.
 2. Let the conversation reach a point where lead capture should fire.
 3. Ask to speak to a human — confirms handoff. The agent needs **Transfer to Human**
-   turned on and at least one **Transfer Group** with a teammate in it (see
-   [AI customization](/features/ai-customization) and
-   [groups](/features/human-agents#groups-management)). Without a group the request
-   goes nowhere, whatever the model.
+   turned on (see [AI customization](/features/ai-customization)). Up to v1.0.45 it also
+   needs at least one **Transfer Group** with a teammate in it (see
+   [groups](/features/human-agents#groups-management)). Newer versions send the chat to
+   everyone who can answer it when there is no group.
 
 If any of those silently do nothing, the model is the most likely cause. Try a larger
 one before debugging anything else.
@@ -307,7 +307,7 @@ question into search keywords before it searches.
   </Accordion>
 
   <Accordion title="Asking for a person does nothing">
-    Check, in order: **Transfer to Human** is on for the agent and it has a
+    Check, in order: **Transfer to Human** is on for the agent; up to v1.0.45, it has a
     **Transfer Group** with a teammate in it; `JSON_TOOL_OUTPUT_PROVIDERS=OPENAI_COMPATIBLE`
     is set; and you're on v1.0.37 or later, which keeps the handoff when a small model
     answers in plain text.
