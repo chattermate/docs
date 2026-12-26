@@ -93,7 +93,8 @@
             "pages": [
               "deployment/docker",
               "deployment/coolify",
-              "deployment/self-hosted-models"
+              "deployment/self-hosted-models",
+              "deployment/migrate-from-respondio"
             ]
           }
         ]

@@ -1,0 +1,245 @@
+---
+title: 'Migrate from Respond.io (self-hosted)'
+description: 'Bring your Respond.io contacts and conversation history, with files, into a self-hosted ChatterMate using the import script.'
+---
+
+# Migrate from Respond.io (self-hosted)
+
+If you are moving from Respond.io to a self-hosted ChatterMate, an import script
+brings your contacts across, and your conversation history with them. You run it on
+your own server, against your own database.
+
+<Note>
+  The import script comes with ChatterMate releases after v1.0.45. Update first:
+  `docker compose -f docker-compose.prod.yml pull`, then
+  `docker compose -f docker-compose.prod.yml up -d`.
+</Note>
+
+## What comes across
+
+| From Respond.io | In ChatterMate |
+| --- | --- |
+| Contacts: name, phone, email | Customers, in **People** and beside each chat |
+| Country, language, tags, lifecycle, assignee, custom fields | Contact details, shown beside the chat |
+| Message history | Closed conversations marked **Imported**, with the original dates and times |
+| Files in messages (images, PDFs, audio, video) | Attached to their message, **only with the API method below** |
+
+What does not come across:
+
+- **Respond.io users.** A reply from your team is imported as the team's reply,
+  without the teammate's name.
+- **Workflows, broadcasts, templates and settings.** Set these up again in ChatterMate.
+- **Internal comments** on conversations.
+- **Lifecycle stages** as ChatterMate stages. The lifecycle is kept as a contact detail.
+- **Where one conversation ended and the next began.** Respond.io's exports don't
+  include it, so a contact's messages are split into conversations wherever they went
+  quiet for more than 24 hours.
+
+## Two ways to export
+
+<CardGroup cols={2}>
+  <Card title="Data Export (CSV)" icon="file-csv">
+    Contacts and message text. Files are not in the CSV: a file comes across only as
+    its link, if Respond.io included one.
+  </Card>
+  <Card title="Respond.io API" icon="plug">
+    Contacts, message history **and files**. Needs an API access token.
+  </Card>
+</CardGroup>
+
+### Option A: Data Export (CSV)
+
+In Respond.io, go to **Workspace settings → Data settings → Data export**. Only
+Owners and Managers can do this.
+
+1. Export **Contacts**.
+2. Export **Messages**. Pick the date range you want to keep (up to 365 days per
+   export; to go further back, export more than once).
+3. Download the files from **Data Export History**. The links last 7 days.
+
+Don't open and save the files in Excel before importing. Excel can drop the `+` from
+phone numbers or turn them into `3.46E+10`. If you already did, see
+[Troubleshooting](#troubleshooting).
+
+### Option B: Respond.io API (with files)
+
+In Respond.io, go to **Settings → Integrations → Developer API** and create an access
+token. The `fetch` step below uses it to download everything into a folder. It only
+reads: nothing is changed in Respond.io.
+
+## Step 1: Put the export on your server
+
+On the server, in the folder with your `docker-compose.prod.yml`, make a folder for
+the export:
+
+```bash
+mkdir respondio
+```
+
+For Option A, copy the two CSV files into it (for example with `scp`) and name them
+`contacts.csv` and `messages.csv`.
+
+For Option B, download from Respond.io into it:
+
+```bash
+docker compose -f docker-compose.prod.yml run --rm --no-deps -T \
+  -e RESPONDIO_TOKEN=your-token \
+  -v "$PWD/respondio:/import" \
+  backend python -m scripts.respondio_import fetch --out /import
+```
+
+This can take a while: Respond.io allows 5 requests a second. When it finishes it
+prints how many contacts, messages and files it saved.
+
+## Step 2: Find your organization ID
+
+```bash
+docker compose -f docker-compose.prod.yml exec db \
+  psql -U postgres -d chattermate -c "select id, name from organizations;"
+```
+
+Copy the `id` of your organization. It looks like `3c5b6900-5047-4281-83e7-a0370943fa31`.
+
+## Step 3: Try it first with a dry run
+
+A dry run reads everything, matches every contact and prints what it would do. It
+saves nothing.
+
+<Tabs>
+  <Tab title="Option A (CSV)">
+    ```bash
+    docker compose -f docker-compose.prod.yml run --rm --no-deps -T \
+      -v "$PWD/respondio:/import:ro" \
+      backend python -m scripts.respondio_import import \
+      --org-id YOUR-ORG-ID \
+      --contacts /import/contacts.csv \
+      --messages /import/messages.csv --channel whatsapp \
+      --timezone Europe/Madrid \
+      --dry-run
+    ```
+
+    `--channel` is the channel these conversations were on (`whatsapp`, `messenger`,
+    `instagram`, `telegram`, `email`, `sms`, `line`). The CSV doesn't say. If you
+    used several channels, choose the main one.
+
+    `--timezone` is the time zone of the times in the file, if they have none.
+  </Tab>
+  <Tab title="Option B (API)">
+    ```bash
+    docker compose -f docker-compose.prod.yml run --rm --no-deps -T \
+      -v "$PWD/respondio:/import:ro" \
+      backend python -m scripts.respondio_import import \
+      --org-id YOUR-ORG-ID \
+      --folder /import \
+      --dry-run
+    ```
+  </Tab>
+</Tabs>
+
+Read the report. It looks like this:
+
+```text
+DRY RUN: nothing was saved. This is what the import would do.
+contacts.csv: read as utf-8-sig; columns used: Contact ID -> contact_id, First Name -> first_name, ...
+Contacts: 1499 created, 1 matched, 2 skipped
+  skipped 1: no phone, email or contact ID to know them by (line 1502)
+  skipped 1: the same contact ID appears twice in the file (line 1503)
+Messages: 12033 created, 2 skipped
+  skipped 1: its contact is not in the contacts file (or was skipped there) (line 12034)
+  skipped 1: no readable date (line 12035)
+Conversations: 2994 created
+```
+
+Check these lines:
+
+- **columns used**: each column the script recognised, and what it is used for.
+  Columns not listed are kept as contact details.
+- **WARNING no phone column found**: if you see this and your file does have phone
+  numbers, name the column (see [Troubleshooting](#troubleshooting)). Without phone
+  numbers, contacts can't be matched to their WhatsApp chats.
+- **skipped**: each reason, with the line numbers in the file of up to five examples.
+
+## Step 4: Import
+
+Run the same command again without `--dry-run`. It saves as it goes, in batches, and
+prints the same report at the end.
+
+You can run it again at any time, for example with a newer export: what is already
+imported is skipped, and nothing is imported twice. If a run stops half way, run it
+again and it carries on.
+
+Always give the contacts file, even when you only want to import new messages: the
+messages are linked to customers through it.
+
+## How contacts are matched
+
+The script stores each contact the way ChatterMate's channels find people, so when a
+contact writes to you again, the message lands on the imported customer and not on a
+new one:
+
+- **Phone number** (with country code): matched the way WhatsApp and SMS messages
+  are matched. Connect the same WhatsApp number in ChatterMate, and a contact's next
+  message joins their imported history.
+- **Email**: matched the way the email channel matches, in any letter case.
+- **Neither**: the contact is still imported (by their Respond.io contact ID), but no
+  channel can find them. Contacts who only wrote on Messenger, Instagram or Telegram
+  are like this: when they write again, they appear as a new customer.
+
+A contact who is already in ChatterMate (same phone or email) is **matched**, not
+copied. Only what is missing is filled in: a name, a phone number, and the
+Respond.io details.
+
+## Imported conversations
+
+- They are **closed**, and the inbox labels them **Imported**.
+- The AI never answers in them, and importing sends no notifications, emails or
+  webhooks.
+- Reports and analytics leave them out.
+- Messages are encrypted at rest like every other message.
+- Files (Option B) are stored where your other chat files go: the uploads volume, or
+  S3 if you set it up. Each file is checked like any file a customer sends; one that
+  isn't allowed is skipped and its link is kept in the message.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="A column is not recognised">
+    The script knows the usual names, in English and Spanish (for example `Phone Number`,
+    `Teléfono`, `Email`, `Correo electrónico`). If it doesn't recognise one of yours, tell
+    it which field the column is:
+
+    ```bash
+    --contacts-map "Mobile WhatsApp=phone" --messages-map "Texto=content"
+    ```
+
+    Contact fields: `contact_id`, `first_name`, `last_name`, `name`, `phone`, `email`,
+    `country`, `language`, `tags`, `lifecycle`, `assignee`, `created_at`.
+    Message fields: `date`, `contact_id`, `message_id`, `sender_id`, `sender_type`,
+    `traffic`, `message_type`, `content`, `channel_id`.
+  </Accordion>
+  <Accordion title="Phone numbers have no +">
+    Only numbers with their country code are used to match, such as `+34612345678` or
+    `0034612345678`. A number like `612345678` could belong to any country, so it is
+    kept as a contact detail instead.
+
+    If every number in your file has its country code but no `+` (`34612345678`), add
+    `--phones-without-plus`.
+
+    If Excel turned the numbers into `3.46E+10`, export the contacts again from
+    Respond.io and import that file without opening it in Excel.
+  </Accordion>
+  <Accordion title="Dates are wrong or not readable">
+    Dates like `05/03/2026` are read day first (5 March). If yours are month first,
+    add `--month-first`. Times without a time zone are read in `--timezone`
+    (UTC if you don't give one).
+  </Accordion>
+  <Accordion title="Accents look wrong (Ã©, Ã±)">
+    The script reads UTF-8 and the Windows encoding spreadsheets use, and picks the
+    right one itself. For any other encoding, give it: `--encoding latin-1`.
+  </Accordion>
+  <Accordion title="Conversations are split too much or too little">
+    A new conversation starts after 24 quiet hours. Change it with `--gap-hours 48`.
+    Do this on the first import: changing it later doesn't regroup messages already
+    imported.
+  </Accordion>
+</AccordionGroup>
