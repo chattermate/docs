@@ -48,3 +48,15 @@ ChatterMate gives TeamViewer the customer's name, when it is known, so you can r
 | TeamViewer needs a new script token | The saved token stopped working. An admin opens **Manage** on the card and pastes a new one. |
 | TeamViewer didn't close the earlier session | Its link may still work. Close that session in TeamViewer. |
 | TeamViewer's request limit is used up for now | TeamViewer limits how many requests your plan can make. Try again later. |
+
+## From the CLI
+
+With the [ChatterMate CLI](/features/cli) 0.17.0 or later:
+
+```bash
+chattermate teamviewer connect --group "Help desk"   # asks for the token
+chattermate teamviewer show
+chattermate teamviewer test
+chattermate teamviewer group "Second line"
+chattermate teamviewer disconnect
+```
