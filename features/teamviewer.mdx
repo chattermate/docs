@@ -35,7 +35,7 @@ On the **Pro** plan, a team member can start a TeamViewer session from a chat in
 3. Edit the message if you like and click **Start and send link**. The customer receives it with their TeamViewer link.
 4. Click **Join in browser** once they have opened the link.
 
-Only the person handling the chat can start or join its session. Open the dialog again to get back to the same session, or choose **Send a new link instead**, which also closes the earlier one. If a teammate takes the chat over, they get the running session.
+Only the person handling the chat can start or join its session. Open the dialog again to get back to the same session, or choose **Send a new link instead**, which also closes the earlier one; if TeamViewer doesn't close it, ChatterMate tells you to close it there. If a teammate takes the chat over, they get the running session.
 
 ChatterMate gives TeamViewer the customer's name, when it is known, so you can recognize the session there. Nothing else from the conversation is sent.
 
@@ -46,14 +46,5 @@ ChatterMate gives TeamViewer the customer's name, when it is known, so you can r
 | TeamViewer didn't accept the script token | The token is mistyped, expired or deleted. Create a new one and paste it. |
 | TeamViewer refused this token | Give the token the session permissions, and check that your TeamViewer licence includes API access. |
 | TeamViewer needs a new script token | The saved token stopped working. An admin opens **Manage** on the card and pastes a new one. |
+| TeamViewer didn't close the earlier session | Its link may still work. Close that session in TeamViewer. |
 | TeamViewer's request limit is used up for now | TeamViewer limits how many requests your plan can make. Try again later. |
-
-## From the CLI
-
-```bash
-chattermate teamviewer connect --group "Help desk"   # asks for the token
-chattermate teamviewer show
-chattermate teamviewer test
-chattermate teamviewer group "Second line"
-chattermate teamviewer disconnect
-```
