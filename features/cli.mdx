@@ -236,6 +236,19 @@ Every command supports a `--json` flag for machine-readable output, making the C
     ```
   </Accordion>
 
+  <Accordion title="Train your AI" icon="graduation-cap">
+    [Teach an agent](/features/train-your-ai) what to answer. An answer is named by its id or its exact question.
+    ```bash
+    chattermate train add <agent-id> -q "How much is Pro?" -a "Pro is \$49 a month."
+    chattermate train list <agent-id>
+    chattermate train update <agent-id> "How much is Pro?" --answer "Pro is \$59 a month."
+
+    # Switch it off, or delete it
+    chattermate train update <agent-id> "How much is Pro?" --off
+    chattermate train delete <agent-id> "How much is Pro?"
+    ```
+  </Accordion>
+
   <Accordion title="AI model" icon="microchip">
     ```bash
     # New organizations already use the free ChatterMate model by default.
@@ -410,13 +423,16 @@ Every command supports a `--json` flag for machine-readable output, making the C
     chattermate customization languages
     chattermate customization set <agent-id> --language fr
     chattermate customization set <agent-id> --language auto   # each visitor's browser language
+
+    # Images and videos from the source page in AI answers (Pro plan and up)
+    chattermate customization set <agent-id> --answer-media
     ```
     Options include colors (`--accent`, `--background`, `--bubble`, `--text`,
     `--icon-color`), design theme `--style` (`CHATBOT`, `ASK_ANYTHING`, `GLASS`,
     `TERMINAL`, `PLAYFUL`, `CALM_MINT`, `AURORA`, `SUNRISE`), `--position`
     (`FLOATING`/`FIXED`), `--font`, `--custom-css`, welcome title/subtitle/message,
     `--quick-action`, `--initiation-message`, `--show-citations`,
-    `--collect-email` and `--language`. Only the options you pass change — the rest keep their
+    `--answer-media`, `--collect-email` and `--language`. Only the options you pass change — the rest keep their
     current values. See [Chat customization](/features/ai-customization).
 
     Text limits: welcome title ≤ 100, subtitle ≤ 250, message ≤ 500, and each
@@ -444,6 +460,9 @@ Every command supports a `--json` flag for machine-readable output, making the C
       --answer "Open **Settings → Security**." --status published
     chattermate help-center faq list --status published
     chattermate help-center faq publish <faq-id> [<faq-id> ...]
+
+    # Print the Markdown line that adds a video to an article (Pro plan and up)
+    chattermate help-center faq video https://vimeo.com/VIDEO_ID --title "Set up in two minutes"
 
     # Import from a URL (qa = AI extraction, articles = crawl as-is) or a PDF
     chattermate help-center import url https://help.acme.com --mode articles
@@ -485,6 +504,7 @@ Every command supports a `--json` flag for machine-readable output, making the C
 | `chattermate customization show\|set\|languages` | Show/configure an agent's chat widget appearance |
 | `chattermate workflow get\|create\|update\|nodes\|set-nodes` | Manage workflows |
 | `chattermate knowledge add-file\|add-url\|list\|link\|unlink\|status` | Manage knowledge sources (local PDFs or URLs) |
+| `chattermate train list\|add\|update\|delete` | [Teach an agent](/features/train-your-ai) what to answer |
 | `chattermate widget create\|list\|domains` | Create/list embeddable widgets, and set the sites each may run on |
 | `chattermate channels list\|slack-threads` | List connected messaging accounts and anything stopping one replying, with [the fix](/features/channels/whatsapp-replies-not-delivered); show or set Slack's [thread per DM](/features/channels/slack#one-thread-per-request-in-direct-messages) |
 | `chattermate email show\|set` | Show or change which ChatterMate [emails](/features/email-settings) reach you (Cloud) |
