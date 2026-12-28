@@ -170,6 +170,17 @@ can arrive more than once and out of order: dedupe on `X-ChatterMate-Event-Id` a
 
 Inbound media (images, documents, voice notes) isn't forwarded yet.
 
+### When your webhook fails
+
+If your webhook keeps failing for an hour, ChatterMate emails your organization's admin the last error
+and a link to the delivery log. You get one email per failure, and at most one a day if the webhook
+keeps breaking and recovering. If the webhook works but some events ran out of retries, one email a
+week at most says how many to send again.
+
+In **Settings → App integrations** the app shows **Webhook failing** until a real event gets through;
+a test event doesn't clear it. Turn on **Failed only** in the delivery log to see just the events that
+ran out of retries. Paused apps get no emails.
+
 ## Send messages
 
 ```
