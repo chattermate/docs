@@ -40,6 +40,7 @@ If nothing matches, the dialog says so and no file is saved.
 | `sender_name` | Who sent it |
 | `message` | The full message text |
 | `attachments` | File names, separated by `;` |
+| `customer_external_id` | Your own [ID for the customer](/features/authentication#users-without-an-email), if your site sent one |
 
 The file is UTF-8, so Excel shows every language correctly. A cell that starts with `=`, `+`, `-` or `@` gets a leading `'`, so a spreadsheet never runs a customer's message as a formula.
 
@@ -55,7 +56,7 @@ The file is UTF-8, so Excel shows every language correctly. A cell that starts w
       "status": "transferred",
       "ai_agent": "Sunny",
       "assigned_to": "Quinn",
-      "customer": { "name": "Daniel Kim", "email": "daniel@example.com", "phone": null },
+      "customer": { "name": "Daniel Kim", "email": "daniel@example.com", "phone": null, "external_id": "12345" },
       "started_at": "2026-12-11T12:42:29+00:00",
       "last_message_at": "2026-12-11T12:45:29+00:00",
       "messages": [
