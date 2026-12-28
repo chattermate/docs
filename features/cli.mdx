@@ -385,6 +385,62 @@ Every command supports a `--json` flag for machine-readable output, making the C
     unknown field is refused.
   </Accordion>
 
+  <Accordion title="Tickets" icon="ticket">
+    ```bash
+    # List tickets, and read one
+    chattermate ticketing list
+    chattermate ticketing show TKT-4
+
+    # Draft a solution; you send it to the reporter from the dashboard
+    chattermate ticketing solution draft TKT-4 --file fix.md
+
+    # Turn a sent solution into a help center draft (it isn't published)
+    chattermate ticketing article TKT-4
+
+    # Merge a duplicate into the ticket that stays, or take it back out
+    chattermate ticketing merge TKT-9 --into TKT-4
+    chattermate ticketing unmerge TKT-9
+    ```
+    Solutions, articles and merging are on **Pro** and need the `manage_tickets` permission.
+    See [AI ticketing](/features/ai-ticketing).
+  </Accordion>
+
+  <Accordion title="Ticket form" icon="list-check">
+    The form in the chat that turns a report into a ticket (**Pro**). Subject and "What happened?" are always asked.
+    ```bash
+    # Set the form from a JSON file, or see the current one
+    chattermate ticket-form set <agent-id> --file form.json
+    chattermate ticket-form show <agent-id>
+
+    # Hide it and keep it for later, show it again, or delete it
+    chattermate ticket-form off <agent-id>
+    chattermate ticket-form on <agent-id>
+    chattermate ticket-form remove <agent-id>
+    ```
+    See [Ticket form](/features/ticket-form).
+  </Accordion>
+
+  <Accordion title="App integrations" icon="plug">
+    Connect your own system by API and webhook (admins). An app is named by its name or its ID.
+    ```bash
+    # Prints the API key and signing secret, once
+    chattermate apps create --name "Help desk" \
+      --scope tickets:write --scope tickets:read \
+      --webhook https://desk.example.com/hook --event ticket.updated
+
+    # Send a signed test event, then see what your webhook answered
+    chattermate apps test "Help desk"
+    chattermate apps deliveries "Help desk"
+    chattermate apps deliveries "Help desk" --failed   # only those that ran out of retries
+
+    # Pause it, or turn it back on
+    chattermate apps update "Help desk" --off
+    chattermate apps update "Help desk" --on
+    ```
+    `--scope` and `--event` on `apps update` replace the whole list.
+    See [App integrations](/features/app-integrations) and the [Tickets API](/features/tickets-api).
+  </Accordion>
+
   <Accordion title="Lead capture" icon="user-plus">
     ```bash
     # Show an agent's lead-capture configuration
@@ -440,7 +496,7 @@ Every command supports a `--json` flag for machine-readable output, making the C
     (`FLOATING`/`FIXED`), `--font`, `--custom-css`, welcome title/subtitle/message,
     `--quick-action`, `--initiation-message`, `--show-citations`,
     `--answer-media`, `--collect-email`, `--language` and `--menu-item`/`--no-menu`. A menu item's TYPE is
-    `message` (detail: the text to send), `help_center`, `end_chat`, `link` (detail: an
+    `message` (detail: the text to send), `help_center`, `ticket_form`, `end_chat`, `link` (detail: an
     `https://` address) or `event` (detail: the name your page gets in
     [`menuSelect`](/features/widget#events)). Only the options you pass change — the rest keep their
     current values. See [Chat customization](/features/ai-customization).
@@ -522,6 +578,9 @@ Every command supports a `--json` flag for machine-readable output, making the C
 | `chattermate journey list\|templates\|context-keys\|show\|create\|from-template\|update\|status\|order\|delete\|funnel\|stuck` | Build and track [journeys](/features/journeys) (Growth and up) |
 | `chattermate mcp-tools list\|on\|off` | List [MCP connectors](/features/mcp-tools), and switch one on or off |
 | `chattermate lead-capture show\|set` | Show/configure an agent's lead capture (Growth and up) |
+| `chattermate ticketing list\|show\|solution\|article\|merge\|unmerge` | Work on [tickets](/features/ai-ticketing); run `chattermate ticketing --help` for the rest |
+| `chattermate ticket-form show\|set\|on\|off\|remove` | Set up an agent's [ticket form](/features/ticket-form) (Pro) |
+| `chattermate apps list\|show\|create\|update\|test\|deliveries` | Connect [your own system](/features/app-integrations) by API and webhook (admins) |
 | `chattermate ai setup\|show` | Set/show the org's AI model (defaults to the free ChatterMate model) |
 | `chattermate help-center faq\|import\|configure\|logo\|domain\|access\|jobs` | Manage the public [help center](/features/help-center) — FAQs, imports, branding, custom domain, [who can view](/features/help-center-signed-in-access) (Growth and up) |
 | `chattermate sso show\|setup\|domain\|require\|remove` | Set up [company sign-in](/features/company-sign-in) with your Microsoft Entra ID (Pro; admins) |
