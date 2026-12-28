@@ -38,7 +38,7 @@ ChatterMate offers two authentication modes for your widget:
     **How it works:**
     - Widget requires a pre-generated token to initialize
     - Your backend requests the token from ChatterMate with the user's details
-    - Conversations are linked to a stored customer (matched by email)
+    - Conversations are linked to a stored customer (matched by your own user ID, or by email)
     - Previous conversation history loads automatically
 
     **Best for:**
@@ -58,7 +58,7 @@ ChatterMate offers two authentication modes for your widget:
 Authenticated mode uses **server-to-server token generation**. Your backend calls ChatterMate's `/generate-token` endpoint with a **Widget App API key** and the user's details. ChatterMate creates (or matches) a customer record, then returns a short-lived JWT that the widget uses to start the chat.
 
 <Note>
-You do **not** sign your own JWTs. ChatterMate issues and signs the token — that's how it registers the token for revocation and links the conversation to a stored customer. All you provide is your API key and the user's email/name. (Your `CONVERSATION_SECRET_KEY` is an internal server secret and is never used by integrators.)
+You do **not** sign your own JWTs. ChatterMate issues and signs the token — that's how it registers the token for revocation and links the conversation to a stored customer. All you provide is your API key and who the user is: your own ID for them, their email, or both. (Your `CONVERSATION_SECRET_KEY` is an internal server secret and is never used by integrators.)
 </Note>
 
 ### What you need
@@ -76,13 +76,13 @@ You do **not** sign your own JWTs. ChatterMate issues and signs the token — th
 
 <Steps>
   <Step title="Generate a token (server-side)">
-    When a signed-in user opens a page with the widget, your backend calls `POST /api/v1/generate-token` with your API key and the user's email and name.
+    When a signed-in user opens a page with the widget, your backend calls `POST /api/v1/generate-token` with your API key, your ID for the user (`external_id`), and their email and name if you have them.
   </Step>
   <Step title="Pass the token to the widget">
     Return the token to your page and set `window.chattermateToken` before the widget script loads.
   </Step>
   <Step title="ChatterMate links the customer">
-    ChatterMate stores the email and name as a **customer** (matched by email) and links the conversation to it — so the user's email and name appear in the agent inbox, and their history reloads automatically.
+    ChatterMate finds or creates the **customer** with that ID or email and links the conversation to it. Their ID, email and name appear in the agent inbox, and their history reloads automatically on any device.
   </Step>
 </Steps>
 
@@ -99,6 +99,7 @@ curl -X POST https://api.chattermate.chat/api/v1/generate-token \
   -H "Content-Type: application/json" \
   -d '{
     "widget_id": "YOUR_WIDGET_ID",
+    "external_id": "12345",
     "customer_email": "user@example.com",
     "customer_name": "John Doe",
     "ttl_seconds": 3600
@@ -106,7 +107,7 @@ curl -X POST https://api.chattermate.chat/api/v1/generate-token \
 ```
 
 ```javascript Node.js
-async function generateWidgetToken(email, name) {
+async function generateWidgetToken(user) {
   const res = await fetch('https://api.chattermate.chat/api/v1/generate-token', {
     method: 'POST',
     headers: {
@@ -115,9 +116,10 @@ async function generateWidgetToken(email, name) {
     },
     body: JSON.stringify({
       widget_id: 'YOUR_WIDGET_ID',
-      customer_email: email,   // stored as the customer + shown in the inbox
-      customer_name: name,
-      ttl_seconds: 3600,       // 60–86400 (default 3600)
+      external_id: user.id,         // your own ID for this user
+      customer_email: user.email,   // optional
+      customer_name: user.name,     // optional
+      ttl_seconds: 3600,            // 60–86400 (default 3600)
     }),
   });
   const { data } = await res.json();
@@ -128,15 +130,16 @@ async function generateWidgetToken(email, name) {
 ```python Python
 import os, requests
 
-def generate_widget_token(email: str, name: str) -> str:
+def generate_widget_token(user) -> str:
     res = requests.post(
         "https://api.chattermate.chat/api/v1/generate-token",
         headers={"Authorization": f"Bearer {os.environ['CHATTERMATE_WIDGET_APP_API_KEY']}"},
         json={
             "widget_id": "YOUR_WIDGET_ID",
-            "customer_email": email,   # stored as the customer + shown in the inbox
-            "customer_name": name,
-            "ttl_seconds": 3600,        # 60–86400 (default 3600)
+            "external_id": user.id,          # your own ID for this user
+            "customer_email": user.email,    # optional
+            "customer_name": user.name,      # optional
+            "ttl_seconds": 3600,             # 60–86400 (default 3600)
         },
     )
     return res.json()["data"]["token"]
@@ -159,8 +162,34 @@ The response contains the token and its expiry:
 }
 ```
 
+Pass `external_id`, `customer_email`, or both. With neither, ChatterMate creates an anonymous customer. `customer_name` updates the stored name when it changes.
+
+### Users without an email
+
+Your users do not need an email address. Pass your own ID for the user as `external_id`, and ChatterMate treats every token with that ID as the same person, on any device:
+
+```json
+{
+  "widget_id": "YOUR_WIDGET_ID",
+  "external_id": "12345",
+  "customer_name": "Mei Chen"
+}
+```
+
+Your team sees the ID next to the customer's name and can search for it in the inbox and in **People**, under **Signed in**. When a chat is handed to your team, these users are not asked for an email.
+
+The ID is text or a whole number, up to 255 characters, with no spaces at either end. Capital letters count: `ab1` and `AB1` are two people. Use one that never changes and is never given to someone else, such as the user's ID in your database.
+
+When you send both an ID and an email:
+
+| What you send | Who it is |
+|---------------|-----------|
+| An ID we know | That customer, even if the email is different. Their stored email is updated, unless another customer already has it |
+| A new ID, with the email of a customer who has no ID yet | That customer. The ID is added to them and their history is kept |
+| A new ID, with the email of a customer who has a different ID | A separate customer. The email stays with the first one |
+
 <Note>
-`customer_email` is optional — omit it and ChatterMate creates an anonymous customer. Passing it is what links the conversation to a named customer in the inbox, and if the same email returns later the existing customer (and their history) is reused. `customer_name` updates the stored name when it changes.
+Already sending only `customer_email`? Nothing changes. Add `external_id` whenever you like: each customer gets their ID the next time you generate a token for them with the same email.
 </Note>
 
 ### Passing extra customer metadata
@@ -221,9 +250,10 @@ You don't build this yourself — ChatterMate signs it — but for reference the
 
 | Field | Description |
 |-------|-------------|
-| `sub` / `customer_id` | ChatterMate customer id (derived from the email) |
+| `sub` / `customer_id` | ChatterMate's own id for the customer |
 | `widget_id` | The widget the token is bound to |
-| `customer_email` | Email you supplied (stored on the customer) |
+| `external_id` | Your ID for the customer, if they have one |
+| `customer_email` | The customer's email, if they have one |
 | `customer_name` | Name you supplied |
 | `custom_data` | Extra fields you supplied (merged into the customer's stored metadata) |
 | `jti` | Token id, used for revocation |
@@ -262,8 +292,8 @@ Never expose your **Widget App API key** in client-side code. Call `/generate-to
    - Regenerate the key from **Widget Apps** if it is ever exposed
 
 3. **Customer Identification**
-   - Always pass `customer_email` so conversations are attributed to a named customer in the inbox
-   - Keep the same email for a returning user so their history and customer record are reused
+   - Always pass `external_id` or `customer_email`, so a returning user gets their history back
+   - Prefer `external_id`: it keeps working when a user changes their email, or has none
    - Pass `customer_name` to show a friendly name to your agents
    - Use `custom_data` for context agents need at a glance (e.g. account tier, plan, or in a tutoring app the student's name and center) — it shows up in the inbox next to the customer's name and email
 
@@ -282,14 +312,22 @@ Never expose your **Widget App API key** in client-side code. Call `/generate-to
     - Check the browser console for JavaScript errors
   </Accordion>
 
-  <Accordion title="Customer / email not showing in the inbox">
-    - You must pass `customer_email` (and ideally `customer_name`) to `/generate-token` — a self-signed JWT or a token without an email won't create a named customer
-    - Reuse the same email for the same user so the existing customer is matched instead of a new one being created
+  <Accordion title="Customer not showing in the inbox">
+    - Pass `external_id` or `customer_email` (and ideally `customer_name`) to `/generate-token` — a self-signed JWT, or a token with neither, won't create a named customer
+    - Send the same ID or email for the same user, so the existing customer is matched instead of a new one being created
+  </Accordion>
+
+  <Accordion title="A customer has an ID but not the email I sent">
+    - Another customer already has that email, with a different `external_id`. Two people can't share an email, so it stays with the first
+  </Accordion>
+
+  <Accordion title="422 error for external_id">
+    - It must be text or a whole number, 1 to 255 characters, with no spaces at either end and no line breaks. Leave it out for a user who has none, rather than sending an empty one
   </Accordion>
 
   <Accordion title="A signed-in visitor shows up as anonymous">
     - The widget's token ran out and nothing could replace it. Listen for [`identityExpired`](/features/widget#events) to confirm, and configure [`tokenProvider`](/features/widget#staying-signed-in-on-a-long-lived-page) so it can ask your page for a new one
-    - Check the token you handed the widget came from `/generate-token` with a `customer_email` — a token without one is an anonymous visitor by definition
+    - Check the token you handed the widget came from `/generate-token` with an `external_id` or a `customer_email` — a token with neither is an anonymous visitor by definition
     - `ChatterMate.on('chatCreated', …)` reports `authenticated: false` for each conversation that starts without a live identity, which is the quickest way to catch this in the browser
   </Accordion>
 </AccordionGroup>

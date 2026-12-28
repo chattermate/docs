@@ -48,7 +48,7 @@ Authorization: Bearer cmai_…
   "fields": [{"label": "Module", "value": "Invoices"}],
   "priority": "high",
   "tags": ["billing"],
-  "customer": {"email": "sam@example.com", "name": "Sam Lee"}
+  "customer": {"external_id": "12345", "email": "sam@example.com", "name": "Sam Lee"}
 }
 ```
 
@@ -64,7 +64,7 @@ Only `external_number` and `title` are required.
 | `fields` | Up to 10 answers from your own form, each a `label` and a `value` |
 | `priority` | `low`, `medium`, `high` or `urgent`. The AI never changes a priority you send. Leave it out and the ticket starts at `medium`, and the AI may pick another |
 | `tags` | Up to 5 |
-| `customer` | Who reported it: an `email`, and a `name` if you have it |
+| `customer` | Who reported it: your own ID for them as `external_id`, their `email`, or both, and a `name` if you have it. Use the same `external_id` as for the [chat](/features/authentication#users-without-an-email), and the ticket is on the same customer |
 
 The answer is `201` with the ticket. Send the same `external_number` again and you get `200` with
 the ticket it already has, unchanged, so a retry never makes a second one. A field we don't know is

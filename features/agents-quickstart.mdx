@@ -197,8 +197,11 @@ an API key, then mint short-lived tokens server-side:
 curl -X POST https://api.chattermate.chat/api/v1/generate-token \
   -H "Authorization: Bearer $WIDGET_APP_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"widget_id":"YOUR_WIDGET_ID","customer_email":"user@customer.com","ttl_seconds":3600}'
+  -d '{"widget_id":"YOUR_WIDGET_ID","external_id":"YOUR_USER_ID","ttl_seconds":3600}'
 ```
+
+`external_id` is your own ID for the signed-in user. Send `customer_email` as well, or instead, if you
+have it — see [Widget Authentication](/features/authentication#users-without-an-email).
 
 ## Drive it over MCP instead of the shell
 
