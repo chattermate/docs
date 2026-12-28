@@ -15,6 +15,8 @@ numbers. Your app:
 - links customers to **its own user ids**, and opts them out of its messages;
 - reads **usage** per day, number and price to reconcile its WhatsApp bill.
 
+An app can also create and follow tickets, with or without WhatsApp. See the [Tickets API](/features/tickets-api) (Pro).
+
 <Note>
 App integrations are part of the **enterprise/commercial edition** and are available on the **Growth**
 and **Pro** plans. Messages your app sends don't count toward your AI message quota.
@@ -23,8 +25,9 @@ and **Pro** plans. Messages your app sends don't count toward your AI message qu
 ## Connect an app
 
 1. Go to **Settings → App integrations** and click **Connect an app**.
-2. Give it a name, your **webhook URL** (public `https`), the events you want, and the WhatsApp numbers
-   it should drive. A number can be driven by one app at a time.
+2. Give it a name and tick what it can do. Add your **webhook URL** (public `https`), the events you
+   want, and the WhatsApp numbers it should drive. A number can be driven by one app at a time. The
+   webhook is optional for an app that works with tickets.
 3. Copy the **API key** (`cmai_…`) and the **webhook signing secret** (`whsec_…`). They are shown once.
 4. Click **Test** to send a signed `ping` to your webhook.
 
@@ -98,7 +101,7 @@ aren't kept waiting; its events still queue.
 
 ### Events
 
-Every event has `event_id`, `type`, `occurred_at`, `channel_account_id` (the WhatsApp number),
+Every message event has `event_id`, `type`, `occurred_at`, `channel_account_id` (the WhatsApp number),
 `session_id` and `customer` — `{id, wa_phone, name, external_user_id, opted_out}`.
 
 <CodeGroup>
@@ -156,6 +159,7 @@ Every event has `event_id`, `type`, `occurred_at`, `channel_account_id` (the Wha
   asked about first isn't sent again.
 - `message.status` — `sent`, `delivered`, `read` or `failed`, for any message sent on the number.
 - `message.outbound` — every message sent to a customer; `source` is `app`, `ai`, `human` or `system`.
+- `ticket.updated` — a ticket your app created changed. See [Tickets API](/features/tickets-api#get-told-about-changes).
 
 ### Delivery and retries
 

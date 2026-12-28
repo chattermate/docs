@@ -1,0 +1,76 @@
+---
+title: 'Ticket form'
+description: 'Let visitors report an issue in the chat with your own fields and screenshots. Each report becomes a ticket, and the answer comes back in the same chat.'
+---
+
+# Ticket form
+
+Give visitors a form in the chat to report an issue. Each report becomes a
+[ticket](/features/ai-ticketing) with their answers and screenshots, and they get its number in the chat.
+
+<Note>The ticket form is on the **Pro** plan.</Note>
+
+## Set it up
+
+1. Open the agent and go to the **Ticket form** tab.
+2. Turn on **Let visitors report an issue**.
+3. Change the title and the fields. The preview shows the form as you edit.
+4. Under **Where it opens**, click **Add it to the menu** to put it in the chat's
+   [header menu](/features/widget#header-menu).
+5. Click **Save changes**.
+
+Turning it off hides the form everywhere.
+
+## What it asks
+
+**Subject** and **What happened?** are always asked. Add up to 10 fields of your own, in any order:
+
+| Type | Good for |
+| --- | --- |
+| Short text, long text, number | An order number, steps to repeat the problem |
+| Email, phone | How to reach visitors you don't know yet |
+| Dropdown | A module, a store, a device: 2 to 50 choices |
+| Checkbox | A yes or no |
+
+- **Screenshots:** visitors can add up to 3 images.
+- **Checkbox before sending:** your own wording, such as *I have not included passwords or personal
+  details*. The form can't be sent until it is ticked.
+- **After sending:** your own thank-you text.
+
+A visitor [signed in by your site](/features/authentication) isn't asked for their email. An email
+someone only typed is marked **typed by the visitor** on the ticket, because nobody has checked it.
+
+Each ticket also shows the page the visitor was on and their browser. Anything after the `?` in the
+page's address is left out.
+
+The form's own labels follow the [widget's language](/features/widget#language). The title, field
+names and texts you write are shown as you wrote them.
+
+## Open it from your page
+
+```javascript
+document.querySelector('#report-issue').addEventListener('click', () => {
+  ChatterMate.openTicketForm({
+    subject: 'Invoice 1187',
+    fields: { module: 'Billing' }
+  });
+});
+```
+
+This opens the chat with the form filled in. The visitor checks it and sends it. The key of each
+field is the name shown in the example on the **Ticket form** tab.
+
+To know when a report was sent:
+
+```javascript
+ChatterMate.on('ticketCreated', ({ number }) => {
+  console.log('Ticket', number);
+});
+```
+
+## Answering
+
+The report is in **Tickets** and in the visitor's chat. Write a
+[solution](/features/ai-ticketing#solutions-with-images) and it goes to the visitor in the chat.
+
+One visitor can send 5 reports an hour.

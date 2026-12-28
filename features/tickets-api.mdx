@@ -1,0 +1,218 @@
+---
+title: 'Tickets API'
+description: 'Create ChatterMate tickets from your own system, with formatted text and images, and get the status, solution and comments back by webhook or polling.'
+---
+
+# Tickets API
+
+Already have a form, an issue tracker or a customer portal? Your server can send its issues to
+ChatterMate as tickets, under **your own numbers**. Your team works on them with the rest of
+their [tickets](/features/ai-ticketing), and your system gets the status, the solution and the
+comments back.
+
+<Note>
+The Tickets API is on the **Pro** plan. It uses the same key and webhooks as other
+[app integrations](/features/app-integrations). You don't need a WhatsApp number.
+</Note>
+
+## Connect your system
+
+1. Go to **Settings → App integrations** and click **Connect an app**.
+2. Under **Tickets**, tick **Create and update tickets** and **Read tickets**.
+3. Add a **webhook URL** to be told about changes, and tick **Ticket updates**. Leave it empty if
+   you would rather [ask for changes](#ask-for-changes-instead).
+4. Copy the **API key** (`cmai_…`) and, with a webhook, the **signing secret** (`whsec_…`). They
+   are shown once.
+
+An app that is already connected needs the two ticket permissions ticked in its settings.
+
+<Warning>
+Call the API from your server only. Anyone who has the key can read and change your app's tickets,
+so never put it in a web page or a mobile app.
+</Warning>
+
+## Create a ticket
+
+```
+POST https://api.chattermate.chat/api/v1/enterprise/app-api/tickets
+Authorization: Bearer cmai_…
+```
+
+```json
+{
+  "external_number": "R-10042",
+  "external_url": "https://portal.example.com/issues/R-10042",
+  "title": "Invoice totals are off",
+  "description_markdown": "## Steps\n\n1. Open **Invoices**\n2. Compare the totals\n\n![Totals](ticket-media:5b0c…)",
+  "media_ids": ["91de…"],
+  "fields": [{"label": "Module", "value": "Invoices"}],
+  "priority": "high",
+  "tags": ["billing"],
+  "customer": {"email": "sam@example.com", "name": "Sam Lee"}
+}
+```
+
+Only `external_number` and `title` are required.
+
+| Field | What it is |
+| --- | --- |
+| `external_number` | Your number for the issue: up to 64 letters, digits, dots, dashes or underscores |
+| `title` | Up to 500 characters |
+| `external_url` | An `https://` link back to the issue in your system |
+| `description_markdown` | [Markdown](#formatted-text), up to 20,000 characters |
+| `media_ids` | [Images](#images) to show below the text |
+| `fields` | Up to 10 answers from your own form, each a `label` and a `value` |
+| `priority` | `low`, `medium` (the default), `high` or `urgent` |
+| `tags` | Up to 5 |
+| `customer` | Who reported it: an `email`, and a `name` if you have it |
+
+The answer is `201` with the ticket. Send the same `external_number` again and you get `200` with
+the ticket it already has, unchanged, so a retry never makes a second one. A field we don't know is
+refused with `422`, so a typo doesn't go unnoticed.
+
+ChatterMate doesn't email or message the customers of tickets your app creates. Your system tells them.
+
+### Formatted text
+
+Write the description in Markdown: headings, lists, bold, links, tables and code. HTML in it is
+shown as text, and an image from another website becomes a link. You read back exactly what you sent.
+
+### Images
+
+Upload each image first, as the `file` of a multipart form:
+
+```bash
+curl https://api.chattermate.chat/api/v1/enterprise/app-api/tickets/media \
+  -H "Authorization: Bearer cmai_…" \
+  -F "file=@totals.png"
+```
+
+The answer has the image's `id`. Use it within 24 hours, either way:
+
+- **In the text:** `![Totals](ticket-media:<id>)` in `description_markdown`
+- **Below the text:** the id in `media_ids`
+
+PNG, JPEG, GIF and WebP up to 5 MB, and up to 10 images on a ticket.
+
+## Read and change a ticket
+
+All paths start with `https://api.chattermate.chat/api/v1/enterprise/app-api`, and `{number}` is
+your own number. Your app only ever sees the tickets it created.
+
+| Request | Does |
+| --- | --- |
+| `GET /tickets/{number}` | The ticket as it is now |
+| `PATCH /tickets/{number}` | Changes what you send: `title`, `description_markdown`, `fields`, `priority` or `status`. `media_ids` adds images. |
+| `GET /tickets` | Your tickets by when they last changed, oldest first |
+| `GET /tickets/{number}/comments` | What you and the team wrote to each other |
+| `POST /tickets/{number}/comments` | Writes to the team: `{"body": "…"}` |
+| `GET /tickets/media/{id}` | Downloads an image |
+
+```json
+{
+  "number": "TKT-118",
+  "external_number": "R-10042",
+  "title": "Invoice totals are off",
+  "status": "resolved",
+  "priority": "high",
+  "merged": false,
+  "comment_count": 2,
+  "solution": {
+    "html": "<p>We fixed the rounding…</p>",
+    "text": "We fixed the rounding…",
+    "media": [{"id": "c7a1…", "url": "https://api.chattermate.chat/…", "content_type": "image/png"}],
+    "updated_at": "2026-12-28T10:12:00Z"
+  },
+  "revision": 6,
+  "created_at": "2026-12-28T09:20:00Z",
+  "updated_at": "2026-12-28T10:12:00Z"
+}
+```
+
+- **`solution`** is `null` until your team sends one. The image addresses in it need your key, so
+  download the images on your server and show your own copies.
+- **`revision`** goes up with every change to the ticket's status, title, solution or comments. If
+  you get an older one than you have, ignore it.
+- Other customers' email addresses and phone numbers are removed from solutions and team comments.
+
+### Statuses
+
+`open`, `triaging`, `investigating`, `awaiting_approval`, `in_progress`,
+`resolved_pending_confirmation`, `resolved`, `closed` and `reopened`.
+
+You can set two of them: `reopened`, when the customer says it isn't fixed, and `closed`. The rest
+are up to your team.
+
+### Comments
+
+`author` is `team` or `reporter` (your side). Your team's internal notes are never included. A
+comment you send while the ticket waits for the customer to confirm the fix reopens it.
+
+### Merged tickets
+
+When your team finds two reports of the same issue, they can merge them. A merged ticket keeps its
+own number and title, has `"merged": true`, and follows the status and solution of the ticket it was
+merged into. Set it to `reopened` and it stands on its own again.
+
+## Get told about changes
+
+With a webhook, every change to a ticket's status, title, solution or comments sends a
+`ticket.updated` event. You don't get one for a change you made yourself.
+
+```json
+{
+  "event_id": "ticket:2ef2…:r6",
+  "type": "ticket.updated",
+  "occurred_at": "2026-12-28T10:12:00+00:00",
+  "changed": ["status", "solution"],
+  "ticket": {
+    "number": "TKT-118",
+    "external_number": "R-10042",
+    "status": "resolved",
+    "previous_status": "in_progress",
+    "revision": 6
+  }
+}
+```
+
+`ticket` has everything `GET /tickets/{number}` gives except the description and the fields. For a
+new comment, `changed` has `comment_count`: read the comments to get its text.
+
+[Check the signature](/features/app-integrations#verify-the-signature) and answer with any 2xx.
+[Retries](/features/app-integrations#delivery-and-retries) work as they do for messages.
+
+### Ask for changes instead
+
+No webhook? Ask every few minutes for what changed:
+
+```
+GET /tickets?updated_since=2026-12-28T09:00:00Z&limit=50
+```
+
+While the answer has a `next_cursor`, send it as `cursor` to get the next page. Keep the
+`updated_at` of the last ticket for your next `updated_since`; you get that ticket once more, with the
+same `revision`. `limit` can be up to 100.
+
+## Errors
+
+Errors answer `{"detail": {"code": "…", "message": "…"}}`.
+
+| Status | Code | Meaning |
+| --- | --- | --- |
+| 401 | `invalid_key` | Missing or wrong API key |
+| 403 | `integration_paused` | The app is paused in settings |
+| 403 | `plan_required` | Tickets by API need the Pro plan |
+| 403 | `scope_required` | Tick the ticket permissions in the app's settings |
+| 404 | `ticket_not_found` | Your app has no ticket with that number |
+| 404 | `media_not_found` | No image with that id |
+| 409 | `status_conflict` | The ticket can't go to that status from where it is |
+| 409 | `ticket_merged` | The ticket is merged, and closes when the main one does |
+| 422 | `invalid_request` | Something in the request isn't valid (the message says what) |
+| 422 | `invalid_media` | Not an image we take, or too large |
+| 422 | `too_many_media` | More than 10 images on the ticket |
+| 422 | `status_not_allowed` | Only `reopened` and `closed` can be set |
+| 429 | `rate_limited` | More than 120 requests a minute |
+
+## No system of your own?
+
+Turn on the [ticket form](/features/ticket-form) and visitors can report issues right in the chat.

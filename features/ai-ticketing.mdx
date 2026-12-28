@@ -39,6 +39,9 @@ you decide.
   </Card>
 </CardGroup>
 
+On **Pro**, tickets can also come from a [form in the chat](/features/ticket-form), or from your own
+system through the [Tickets API](/features/tickets-api).
+
 Every new ticket is **triaged** by the AI: it sets priority, severity and intent, rewrites the
 title into one clear line, and **deduplicates** against open tickets so the same incident doesn't
 spawn ten tickets.
@@ -107,6 +110,34 @@ after resolution, and auto-close a resolved ticket after a set number of hours w
   Customer emails are sent from your **connected email inbox** — connect one under Integrations to
   send from your own domain; otherwise ChatterMate's address is used.
 </Note>
+
+## Solutions with images
+
+On **Pro**, every ticket has a **Solution**: the answer the customer gets, with formatting and screenshots.
+
+1. Click **Write solution**, then type, or paste screenshots straight in.
+2. **Save draft** keeps it inside your team. **Send now** sends it to the customer.
+3. Resolving the ticket also sends a draft you haven't sent yet.
+
+The customer gets it where they reported the issue: in the chat, by email, or in
+[your own system](/features/tickets-api). If two people edit it at once, the second is told before anything
+is overwritten.
+
+### Make a help article from it
+
+Once a solution is sent, click **Create article** on the ticket to start a draft in your
+[help center](/features/help-center). Choose which images go in: only those become public. Nothing is
+published until you publish the draft.
+
+## Merge duplicate tickets
+
+On **Pro**, click **Merge…** on a ticket to join it to another report of the same issue. ChatterMate
+suggests tickets that look alike, and you can search by number or title.
+
+- Work on the main ticket. When you send its solution, everyone who reported it gets it.
+- Each customer keeps their own ticket number.
+- If one of them says it isn't fixed, their ticket opens again on its own.
+- **Undo merge** puts the ticket back as it was.
 
 ## Connecting investigation sources
 
