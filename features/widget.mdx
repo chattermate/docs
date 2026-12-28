@@ -275,6 +275,7 @@ With the launcher hidden there is nowhere to show the unread badge or the greeti
 | `ChatterMate.logout()` | Drop the current identity and conversation, back to anonymous. |
 | `ChatterMate.destroy()` | Remove the widget from the page entirely. |
 | `ChatterMate.reload()` | Rebuild the widget, and bring back a destroyed one. |
+| `ChatterMate.openTicketForm(prefill?)` | Open the [ticket form](/features/ticket-form), filled in with `{ subject, fields }`. |
 | `ChatterMate.on(event, handler)` | Subscribe to an event. |
 | `ChatterMate.off(event, handler)` | Unsubscribe. |
 | `ChatterMate.notify(event, options?)` | Report something that happened in your app. With `{ reply: true, data }` the agent replies to it. See [In-app actions](/features/in-app-actions#ask-the-agent-to-reply-to-an-app-event). |
@@ -373,6 +374,7 @@ out; it is not a way to switch visitors — use `identify()` for that.
 | `chatCreated` | A new conversation starts — the visitor used **New chat**, or this is their first of the visit | `{ sessionId, authenticated }` |
 | `identityExpired` | The token the widget was identified with has run out and cannot be renewed | — |
 | `menuSelect` | The visitor picked a [header menu](#header-menu) option set to **Tell your page** | `{ name, sessionId }` |
+| `ticketCreated` | The visitor sent the [ticket form](/features/ticket-form) | `{ number }` |
 
 ```javascript
 ChatterMate.on('ready', () => console.log('widget ready'));
@@ -476,6 +478,7 @@ Each option has a name and does one of these:
 | --- | --- |
 | **Send a message** | Your message, or the option's name, is sent as if the visitor typed it, and the agent answers. Use it for *Talk to a human* or *Report an issue*. |
 | **Open the help center** | Your [help center](/features/help-center) in a new tab. Shown while it is public. |
+| **Open the ticket form** | Your [ticket form](/features/ticket-form). Shown while the form is on. |
 | **Close the chat** | Asks first, then ends the chat and starts a new one. Shown once there is a chat, and hidden while a teammate is handling it. |
 | **Open a link** | An `https://` address in a new tab. |
 | **Tell your page** | Nothing in the chat. Your page gets the [`menuSelect`](#events) event with the name you gave, and does the rest, such as starting a remote-support session. |
@@ -490,7 +493,7 @@ On ChatterMate Cloud, each widget feature comes with a plan. Each plan includes 
 | --- | --- |
 | **Free** | Answers, handover to your team, product cards with *View product*, order lookup by order number |
 | **Growth** | Quick actions, your conversations, follow-up questions, greeting messages, your own [offline message](/features/ai-customization#offline-message), suggested for this page, **Add to cart** and the cart bar, *My orders* after an email check, AI titles for past chats, the widget in another [language](#language) |
-| **Pro** | [Images and videos in answers](/features/ai-customization#images-and-videos-in-answers), [videos sent in the chat](/features/file-attachments), signed-in Shopify customers, past chats from the visitor's other browsers after an email check, [products in chat](/features/shopify#products-in-chat) on a Shopify store, the [header menu](#header-menu) |
+| **Pro** | [Images and videos in answers](/features/ai-customization#images-and-videos-in-answers), [videos sent in the chat](/features/file-attachments), signed-in Shopify customers, past chats from the visitor's other browsers after an email check, [products in chat](/features/shopify#products-in-chat) on a Shopify store, the [header menu](#header-menu), the [ticket form](/features/ticket-form) |
 
 On a lower plan the dashboard locks those settings with an upgrade prompt and the widget stops showing them. Anything you saved stays saved and comes back when you upgrade.
 

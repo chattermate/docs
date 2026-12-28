@@ -37,6 +37,7 @@
               "features/help-center",
               "features/help-center-signed-in-access",
               "features/ai-ticketing",
+              "features/ticket-form",
               "features/mcp-tools",
               "features/testing",
               "features/train-your-ai",
@@ -86,7 +87,8 @@
               "features/agents-quickstart",
               "features/cli",
               "features/mcp-server",
-              "features/app-integrations"
+              "features/app-integrations",
+              "features/tickets-api"
             ]
           },
           {
