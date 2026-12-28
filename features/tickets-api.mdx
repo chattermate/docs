@@ -62,7 +62,7 @@ Only `external_number` and `title` are required.
 | `description_markdown` | [Markdown](#formatted-text), up to 20,000 characters |
 | `media_ids` | [Images](#images) to show below the text |
 | `fields` | Up to 10 answers from your own form, each a `label` and a `value` |
-| `priority` | `low`, `medium` (the default), `high` or `urgent` |
+| `priority` | `low`, `medium`, `high` or `urgent`. The AI never changes a priority you send. Leave it out and the ticket starts at `medium`, and the AI may pick another |
 | `tags` | Up to 5 |
 | `customer` | Who reported it: an `email`, and a `name` if you have it |
 
