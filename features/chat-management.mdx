@@ -28,7 +28,7 @@ The inbox has four parts: the **views** on the left, the **list** of conversatio
 | **Channels** | All open chats on one channel (web chat, WhatsApp, Instagram, …) |
 | **Saved views** | *Negative sentiment*, and the views you and your team saved |
 
-Each view shows its count. Sort by **Newest** or **Waiting longest**, search by customer name, email or order, and filter by AI agent or by teammate.
+Each view shows its count. Sort by **Newest** or **Waiting longest**, search by customer name, email, phone, ID or order, and filter by AI agent or by teammate.
 
 Every row says who has the chat: **AI**, **Waiting**, **You**, or a teammate's name.
 
@@ -63,7 +63,8 @@ Press **Enter** to send and **Shift+Enter** for a new line. On a phone or tablet
 You get an in-app notification and a push when a customer writes in a chat you hold, even hours
 later. While a chat waits for your team, everyone in its group is told (or everyone who sees
 unassigned chats). A burst of messages counts once, and the push says who wrote, not what they
-wrote. A customer writing in a closed chat always notifies, as **Chat reopened**. With **Let AI
+wrote. After its own handover, the AI keeps answering until someone takes the chat.
+A customer writing in a closed chat always notifies, as **Chat reopened**. With **Let AI
 answer** off, or the agent Offline, a new chat pages the team as **Chat waiting for a human**.
 
 Choose what reaches you in **User Settings → Notifications**. **New messages in my chats** is on
@@ -99,6 +100,10 @@ The customer sees the change where the channel allows it:
 
 Take a chat you hold out of the views until later: for an hour, three hours, until tomorrow 9:00 or next Monday 9:00. It comes back then, or as soon as the customer writes. A snoozed chat says so above the thread, with **Unsnooze**. A chat waiting for a person can't be snoozed: assign it first.
 
+## Remote support
+
+With [TeamViewer](/features/teamviewer) connected, **Start remote support** at the top of a chat you hold creates a session, sends the customer their link and lets you join from the browser.
+
 ## Saved replies
 
 Write an answer once and send it in two keystrokes: type **/** and its shortcut in the reply box, or pick it from the saved replies button. Replies can fill in the customer's name, first name and email (`{{customer.name}}`, `{{customer.first_name}}`, `{{customer.email}}`) and yours (`{{agent.name}}`, `{{agent.first_name}}`). Add, edit and remove them in **Settings › Saved replies**, or use **Save as saved reply** on what you just typed.
@@ -117,7 +122,7 @@ Each AI answer counts as one of your plan's AI messages on the ChatterMate model
 
 ## Customer details
 
-Beside the thread: who the customer is (name, email, phone and anything your site passed in), the conversation (status, AI agent, who handles it, channel, handover reason, sentiment), and its linked ticket.
+Beside the thread: who the customer is (name, email, phone, [your own ID for them](/features/authentication#users-without-an-email) and anything your site passed in), the conversation (status, AI agent, who handles it, channel, handover reason, sentiment), and its linked ticket.
 
 Click **Edit** next to the customer's name to change it. Use it when a channel gave only an id, such as "Line user U56cf1f8". The new name shows in the inbox and on the People page, the customer's next messages still arrive in the same chat, and ChatterMate never replaces a name your team set.
 
@@ -145,7 +150,7 @@ On ChatterMate Cloud, each inbox feature comes with a plan. Each plan includes e
 | --- | --- |
 | **Free** | The inbox and its views, take over, hand to team, assign, close and reopen, notes and @-mentions, editing a reply, customer details with previous conversations and Shopify orders, snooze, up to 10 saved replies and 3 saved views each |
 | **Growth** | As many saved replies and views as you like, sharing views with the team, AI help: Improve and Refresh summary, AI-checked help articles from conversations (with the help center), and Shopify order actions: refund, cancel, change the address, discount codes |
-| **Pro** | Everything in Growth |
+| **Pro** | Everything in Growth, and [remote support with TeamViewer](/features/teamviewer) |
 
 On a lower plan, what your team saved stays saved and usable; you can't add past the plan's limit until you upgrade.
 

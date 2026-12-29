@@ -236,6 +236,19 @@ Every command supports a `--json` flag for machine-readable output, making the C
     ```
   </Accordion>
 
+  <Accordion title="Train your AI" icon="graduation-cap">
+    [Teach an agent](/features/train-your-ai) what to answer. An answer is named by its id or its exact question.
+    ```bash
+    chattermate train add <agent-id> -q "How much is Pro?" -a "Pro is \$49 a month."
+    chattermate train list <agent-id>
+    chattermate train update <agent-id> "How much is Pro?" --answer "Pro is \$59 a month."
+
+    # Switch it off, or delete it
+    chattermate train update <agent-id> "How much is Pro?" --off
+    chattermate train delete <agent-id> "How much is Pro?"
+    ```
+  </Accordion>
+
   <Accordion title="AI model" icon="microchip">
     ```bash
     # New organizations already use the free ChatterMate model by default.
@@ -372,6 +385,62 @@ Every command supports a `--json` flag for machine-readable output, making the C
     unknown field is refused.
   </Accordion>
 
+  <Accordion title="Tickets" icon="ticket">
+    ```bash
+    # List tickets, and read one
+    chattermate ticketing list
+    chattermate ticketing show TKT-4
+
+    # Draft a solution; you send it to the reporter from the dashboard
+    chattermate ticketing solution draft TKT-4 --file fix.md
+
+    # Turn a sent solution into a help center draft (it isn't published)
+    chattermate ticketing article TKT-4
+
+    # Merge a duplicate into the ticket that stays, or take it back out
+    chattermate ticketing merge TKT-9 --into TKT-4
+    chattermate ticketing unmerge TKT-9
+    ```
+    Solutions, articles and merging are on **Pro** and need the `manage_tickets` permission.
+    See [AI ticketing](/features/ai-ticketing).
+  </Accordion>
+
+  <Accordion title="Ticket form" icon="list-check">
+    The form in the chat that turns a report into a ticket (**Pro**). Subject and "What happened?" are always asked.
+    ```bash
+    # Set the form from a JSON file, or see the current one
+    chattermate ticket-form set <agent-id> --file form.json
+    chattermate ticket-form show <agent-id>
+
+    # Hide it and keep it for later, show it again, or delete it
+    chattermate ticket-form off <agent-id>
+    chattermate ticket-form on <agent-id>
+    chattermate ticket-form remove <agent-id>
+    ```
+    See [Ticket form](/features/ticket-form).
+  </Accordion>
+
+  <Accordion title="App integrations" icon="plug">
+    Connect your own system by API and webhook (admins). An app is named by its name or its ID.
+    ```bash
+    # Prints the API key and signing secret, once
+    chattermate apps create --name "Help desk" \
+      --scope tickets:write --scope tickets:read \
+      --webhook https://desk.example.com/hook --event ticket.updated
+
+    # Send a signed test event, then see what your webhook answered
+    chattermate apps test "Help desk"
+    chattermate apps deliveries "Help desk"
+    chattermate apps deliveries "Help desk" --failed   # only those that ran out of retries
+
+    # Pause it, or turn it back on
+    chattermate apps update "Help desk" --off
+    chattermate apps update "Help desk" --on
+    ```
+    `--scope` and `--event` on `apps update` replace the whole list.
+    See [App integrations](/features/app-integrations) and the [Tickets API](/features/tickets-api).
+  </Accordion>
+
   <Accordion title="Lead capture" icon="user-plus">
     ```bash
     # Show an agent's lead-capture configuration
@@ -410,13 +479,26 @@ Every command supports a `--json` flag for machine-readable output, making the C
     chattermate customization languages
     chattermate customization set <agent-id> --language fr
     chattermate customization set <agent-id> --language auto   # each visitor's browser language
+
+    # Header menu (Pro): TYPE:LABEL[:DETAIL], in order; --no-menu removes it
+    chattermate customization set <agent-id> \
+      --menu-item "message:Talk to a human" \
+      --menu-item "help_center:Help Center" \
+      --menu-item "event:Request remote assistance:remote_assistance" \
+      --menu-item "end_chat:Close chat"
+
+    # Images and videos from the source page in AI answers (Pro plan and up)
+    chattermate customization set <agent-id> --answer-media
     ```
     Options include colors (`--accent`, `--background`, `--bubble`, `--text`,
     `--icon-color`), design theme `--style` (`CHATBOT`, `ASK_ANYTHING`, `GLASS`,
     `TERMINAL`, `PLAYFUL`, `CALM_MINT`, `AURORA`, `SUNRISE`), `--position`
     (`FLOATING`/`FIXED`), `--font`, `--custom-css`, welcome title/subtitle/message,
     `--quick-action`, `--initiation-message`, `--show-citations`,
-    `--collect-email` and `--language`. Only the options you pass change — the rest keep their
+    `--answer-media`, `--collect-email`, `--language` and `--menu-item`/`--no-menu`. A menu item's TYPE is
+    `message` (detail: the text to send), `help_center`, `ticket_form`, `end_chat`, `link` (detail: an
+    `https://` address) or `event` (detail: the name your page gets in
+    [`menuSelect`](/features/widget#events)). Only the options you pass change — the rest keep their
     current values. See [Chat customization](/features/ai-customization).
 
     Text limits: welcome title ≤ 100, subtitle ≤ 250, message ≤ 500, and each
@@ -444,6 +526,9 @@ Every command supports a `--json` flag for machine-readable output, making the C
       --answer "Open **Settings → Security**." --status published
     chattermate help-center faq list --status published
     chattermate help-center faq publish <faq-id> [<faq-id> ...]
+
+    # Print the Markdown line that adds a video to an article (Pro plan and up)
+    chattermate help-center faq video https://vimeo.com/VIDEO_ID --title "Set up in two minutes"
 
     # Import from a URL (qa = AI extraction, articles = crawl as-is) or a PDF
     chattermate help-center import url https://help.acme.com --mode articles
@@ -485,6 +570,7 @@ Every command supports a `--json` flag for machine-readable output, making the C
 | `chattermate customization show\|set\|languages` | Show/configure an agent's chat widget appearance |
 | `chattermate workflow get\|create\|update\|nodes\|set-nodes` | Manage workflows |
 | `chattermate knowledge add-file\|add-url\|list\|link\|unlink\|status` | Manage knowledge sources (local PDFs or URLs) |
+| `chattermate train list\|add\|update\|delete` | [Teach an agent](/features/train-your-ai) what to answer |
 | `chattermate widget create\|list\|domains` | Create/list embeddable widgets, and set the sites each may run on |
 | `chattermate channels list\|slack-threads` | List connected messaging accounts and anything stopping one replying, with [the fix](/features/channels/whatsapp-replies-not-delivered); show or set Slack's [thread per DM](/features/channels/slack#one-thread-per-request-in-direct-messages) |
 | `chattermate email show\|set` | Show or change which ChatterMate [emails](/features/email-settings) reach you (Cloud) |
@@ -492,9 +578,13 @@ Every command supports a `--json` flag for machine-readable output, making the C
 | `chattermate journey list\|templates\|context-keys\|show\|create\|from-template\|update\|status\|order\|delete\|funnel\|stuck` | Build and track [journeys](/features/journeys) (Growth and up) |
 | `chattermate mcp-tools list\|on\|off` | List [MCP connectors](/features/mcp-tools), and switch one on or off |
 | `chattermate lead-capture show\|set` | Show/configure an agent's lead capture (Growth and up) |
+| `chattermate ticketing list\|show\|solution\|article\|merge\|unmerge` | Work on [tickets](/features/ai-ticketing); run `chattermate ticketing --help` for the rest |
+| `chattermate ticket-form show\|set\|on\|off\|remove` | Set up an agent's [ticket form](/features/ticket-form) (Pro) |
+| `chattermate apps list\|show\|create\|update\|test\|deliveries` | Connect [your own system](/features/app-integrations) by API and webhook (admins) |
 | `chattermate ai setup\|show` | Set/show the org's AI model (defaults to the free ChatterMate model) |
 | `chattermate help-center faq\|import\|configure\|logo\|domain\|access\|jobs` | Manage the public [help center](/features/help-center) — FAQs, imports, branding, custom domain, [who can view](/features/help-center-signed-in-access) (Growth and up) |
 | `chattermate sso show\|setup\|domain\|require\|remove` | Set up [company sign-in](/features/company-sign-in) with your Microsoft Entra ID (Pro; admins) |
+| `chattermate teamviewer show\|connect\|group\|test\|disconnect` | Connect [TeamViewer](/features/teamviewer) for remote support from a chat (Pro; admins) |
 
 ## Configuration & environment
 

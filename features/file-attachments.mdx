@@ -1,11 +1,11 @@
 ---
 title: 'File Attachments'
-description: 'Let customers share images, documents, and files in ChatterMate chats by enabling secure uploads per agent with configurable file types, sizes, and storage.'
+description: 'Let customers share images, videos, documents, and files in ChatterMate chats by enabling secure uploads per agent with configurable file types, sizes, and storage.'
 ---
 
 # File Attachments
 
-Allow customers to share files directly in chat conversations. ChatterMate supports secure file uploads with configurable file types, size limits, and storage options.
+Allow customers to share images and documents directly in chat conversations, and videos on the **Pro** plan and up. Your team can send them from the inbox too. ChatterMate supports secure file uploads with configurable file types, size limits, and storage options.
 
 ## Enabling File Attachments
 
@@ -38,6 +38,16 @@ File attachments are configured per agent. To enable:
 
     **Maximum size:** 5MB per file
   </Card>
+  <Card title="Videos" icon="video">
+    On the **Pro** plan and up.
+
+    **Supported formats:**
+    - MP4
+    - WebM
+    - MOV
+
+    **Maximum size:** 25MB per file
+  </Card>
   <Card title="Documents" icon="file-lines">
     **Supported formats:**
     - PDF
@@ -55,10 +65,19 @@ File attachments are configured per agent. To enable:
 | Category | Extensions | MIME Types | Max Size |
 |----------|------------|------------|----------|
 | Images | .jpg, .jpeg, .png, .gif, .webp | image/jpeg, image/png, image/gif, image/webp | 5MB |
+| Videos (Pro and up) | .mp4, .webm, .mov | video/mp4, video/webm, video/quicktime | 25MB |
 | PDF | .pdf | application/pdf | 10MB |
 | Word | .doc, .docx | application/msword, application/vnd.openxmlformats-officedocument.wordprocessingml.document | 10MB |
 | Excel | .xls, .xlsx | application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet | 10MB |
 | Text | .txt, .csv | text/plain, text/csv | 10MB |
+
+A message takes up to three files.
+
+<Note>
+If you limited an agent to certain file types earlier, tick **Videos** under **Advanced** to accept them as well. Agents that accept every type need no change.
+
+If you move to a lower plan, videos already sent still play, and new ones can't be sent.
+</Note>
 
 <Note>
 SVG files are intentionally excluded from supported types due to potential XSS (Cross-Site Scripting) security vulnerabilities.
@@ -149,6 +168,13 @@ Limit uploads to specific categories:
 }
 ```
 
+```json Images and Videos
+{
+  "allow_attachments": true,
+  "allowed_attachment_types": ["images", "videos"]
+}
+```
+
 ```json Documents Only
 {
   "allow_attachments": true,
@@ -172,9 +198,11 @@ When file attachments are enabled, users can:
 
 1. Click the attachment icon in the chat input
 2. Select files from their device
-3. Preview images before sending
+3. Preview images and videos before sending
 4. See upload progress indicator
-5. View attached files in chat history
+5. View attached files in chat history, and play videos there
+
+A video uploads as soon as it is picked. One that is never sent is deleted after a day.
 
 ### Chat Interface
 
@@ -182,10 +210,24 @@ When file attachments are enabled, users can:
   <Card title="Image Previews" icon="eye">
     Images display as inline previews in the chat with click-to-expand functionality.
   </Card>
+  <Card title="Video Player" icon="circle-play">
+    Videos play inside the message, in the widget and in your inbox. They never start by themselves.
+  </Card>
   <Card title="Document Links" icon="download">
     Documents appear as downloadable links with file name and size displayed.
   </Card>
 </CardGroup>
+
+### Messaging Channels
+
+Files your team sends from the inbox reach customers on the other channels as well:
+
+| Channel | What the customer gets |
+| --- | --- |
+| WhatsApp, Messenger, Instagram, Telegram | The picture, video or document itself, when the platform takes its type and size |
+| Every other channel | A link to the file |
+
+A file the platform won't take goes as a link. If a file can't be delivered at all, the message says so in the inbox.
 
 ## Best Practices
 
@@ -220,8 +262,9 @@ When file attachments are enabled, users can:
   </Accordion>
 
   <Accordion title="Upload fails with 'File too large'">
-    - Check file size against limits (5MB images, 10MB documents)
+    - Check file size against limits (5MB images, 10MB documents, 25MB videos)
     - Compress images before uploading
+    - Trim a long video, or put it on YouTube or Vimeo and send the link
     - Split large documents into smaller parts
   </Accordion>
 

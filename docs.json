@@ -28,6 +28,7 @@
             "pages": [
               "features/organization",
               "features/billing-invoices",
+              "features/plan-add-ons",
               "features/email-settings",
               "features/ai-configuration",
               "features/ai-customization",
@@ -36,12 +37,15 @@
               "features/help-center",
               "features/help-center-signed-in-access",
               "features/ai-ticketing",
+              "features/ticket-form",
               "features/mcp-tools",
               "features/testing",
+              "features/train-your-ai",
               "features/widget",
               "features/widget-apps",
               "features/in-app-actions",
               "features/journeys",
+              "features/live-sessions",
               "features/lead-capture",
               "features/authentication",
               "features/file-attachments",
@@ -53,6 +57,7 @@
               "features/export-conversations",
               "features/customer-memory",
               "features/jira-integration",
+              "features/teamviewer",
               "features/shopify",
               "features/shopify-whatsapp-order-updates",
               "features/wordpress",
@@ -82,7 +87,8 @@
               "features/agents-quickstart",
               "features/cli",
               "features/mcp-server",
-              "features/app-integrations"
+              "features/app-integrations",
+              "features/tickets-api"
             ]
           },
           {
@@ -90,7 +96,8 @@
             "pages": [
               "deployment/docker",
               "deployment/coolify",
-              "deployment/self-hosted-models"
+              "deployment/self-hosted-models",
+              "deployment/migrate-from-respondio"
             ]
           }
         ]
