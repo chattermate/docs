@@ -29,6 +29,7 @@
               "features/organization",
               "features/billing-invoices",
               "features/plan-add-ons",
+              "features/test-workspace",
               "features/email-settings",
               "features/ai-configuration",
               "features/ai-customization",
