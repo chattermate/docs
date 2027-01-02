@@ -92,6 +92,24 @@ Run the entire stack on your own machine with the self-host CLI (`chattermate-de
   </Step>
 </Steps>
 
+### Using a local model (Ollama, llama.cpp, LM Studio)
+
+Add this line to the backend `.env` of your project, then restart the backend:
+
+```bash backend/.env
+JSON_TOOL_OUTPUT_PROVIDERS=OPENAI_COMPATIBLE
+```
+
+<Warning>
+  Without it, a local model never searches your knowledge base. It answers from what it
+  already knows and nothing reports an error. Hosted gateways such as OpenRouter don't need it.
+</Warning>
+
+Then pick **OpenAI-compatible** in AI setup and enter your server's `/v1` URL. From inside
+Docker, Ollama is `http://host.docker.internal:11434/v1`, not `localhost`. Raise
+`AGENT_RUN_TIMEOUT` on CPU or a small GPU. See
+[Server settings for local models](/deployment/self-hosted-models#server-settings-for-local-models).
+
 ### Self-host CLI commands
 
 <CodeGroup>
@@ -145,6 +163,8 @@ ENCRYPTION_KEY=encryption.key
 CORS_ORIGINS=["https://yourdomain.com"]
 # Public URL of this backend — the embedded chat widget derives its API/WS URLs from it
 BACKEND_URL=https://yourdomain.com
+# Required for a local model (Ollama, llama.cpp, LM Studio), or it won't search your knowledge base
+# JSON_TOOL_OUTPUT_PROVIDERS=OPENAI_COMPATIBLE
 ```
 
 </CodeGroup>
