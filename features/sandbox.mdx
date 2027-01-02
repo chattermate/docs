@@ -1,6 +1,6 @@
 ---
 title: 'Sandbox'
-description: 'A separate ChatterMate workspace for staging and testing, linked to your live one. Build agents, widgets and integrations without touching live chats. A Pro add-on.'
+description: 'A separate ChatterMate workspace for staging and testing, linked to your live one. Build and try agents safely, then copy them to live. A Pro add-on.'
 ---
 
 # Sandbox
@@ -58,6 +58,22 @@ A widget made in the sandbox runs on:
 You can't add a domain your live widget is installed on, or your live workspace's own domain.
 
 The widget shows a **SANDBOX** tag on its launcher and a **SANDBOX** pill in its header, whatever its look. App integration keys made here start with `cmai_test_`, so a sandbox key in your code is easy to spot.
+
+## Copy an agent between live and the sandbox
+
+Build an agent in the sandbox, then copy it to live when it's ready. Or copy a live agent into the sandbox to try a change.
+
+1. Open the agent's menu on the **Agents** page and choose **Copy to sandbox** (in live) or **Copy to live** (in the sandbox).
+2. Choose where it goes: over an agent on the other side, or **A new agent**. The agent it was copied to or from before, or one with the same name, is marked **Matched**.
+3. Click **Copy**.
+
+A copy brings the agent's instructions, AI settings, look, lead capture, taught answers and knowledge. Knowledge sources come with their learned pages, so nothing is crawled again. MCP tools and groups are matched by name; any the other side doesn't have are listed so you can connect them there.
+
+Workflows, journeys, widgets, channels, conversations and Jira or Shopify settings stay where they are. An agent you copy over keeps its name and install code, so its widget carries on working.
+
+### Undo a copy
+
+A copy over an existing agent can be undone for 30 days. Click **Undo** right after copying, or open **Copy to sandbox** or **Copy to live** on that agent later and click **Undo that copy**. The agent goes back to how it was before the copy.
 
 ## Members, reset and delete
 
