@@ -1,0 +1,101 @@
+---
+title: 'Sandbox'
+description: 'A separate ChatterMate workspace for staging and testing, linked to your live one. Build and try agents safely, then copy them to live. A Pro add-on.'
+---
+
+# Sandbox
+
+A sandbox is a second workspace linked to your live one. Use it to build and try agents, widgets, workflows and integrations before they reach your customers. Your team switches between the two with **Sandbox** at the top of the dashboard, and everything in the sandbox is clearly marked.
+
+<Note>
+The sandbox is a monthly add-on for paid **Pro** and **Enterprise** plans on ChatterMate Cloud: $12.49 or ₹999 a month. See [Plan add-ons](/features/plan-add-ons).
+</Note>
+
+## Create one
+
+1. Turn on **Sandbox** at the top of the dashboard. On Pro without the add-on, this opens **Settings** > **Subscription** with the add-on ready to add. On another plan, it shows what you need first.
+2. Once the add-on is on your plan, turn on **Sandbox** again, give it a name and choose who on your team gets a seat. You always get one.
+3. Click **Create sandbox**.
+
+You need a role that can manage the subscription.
+
+## Switch between live and sandbox
+
+Turn **Sandbox** on or off at the top of the dashboard. You stay on the page you were on.
+
+Inside the sandbox:
+
+- A strip at the top says you're in the sandbox, with **Back to live**.
+- Browser tabs start with **[Sandbox]**.
+- **Settings** > **Subscription** shows what's included with your live plan, and this month's use.
+
+Each seat signs in with its live account. Removing someone from your live team takes their seat away too.
+
+## What's included
+
+The sandbox has your live plan's features, with sandbox limits:
+
+| | In the sandbox |
+| --- | --- |
+| Agents | Up to 2 |
+| Knowledge sources | Up to 5, with up to 100 pages each |
+| AI replies | 300 a month, counted apart from your live plan, your own model key included |
+| New conversations | 50 a day |
+| Team | Up to 5 seats, chosen from your live team |
+| Conversations kept | 30 days |
+| Web widget, help center, tickets, workflows, journeys, MCP tools, lead capture | Yes, as on your live plan |
+| App integrations, personal access tokens, the CLI and MCP server | Yes |
+
+These stay in your live workspace only: messaging channels (WhatsApp, Messenger, Instagram, Telegram, LINE, SMS, email, Slack), store connections (Shopify, WooCommerce, WordPress), CRM sync, Jira, stock alerts, order updates and billing.
+
+## The sandbox widget
+
+A widget made in the sandbox runs on:
+
+- `localhost`, `127.0.0.1`, and any `*.localhost` or `*.test` address
+- up to 3 domains you add under the widget's **Allowed domains**, such as your staging site
+
+You can't add a domain your live widget is installed on, or your live workspace's own domain.
+
+The widget shows a **SANDBOX** tag on its launcher and a **SANDBOX** pill in its header, whatever its look. App integration keys made here start with `cmai_test_`, so a sandbox key in your code is easy to spot.
+
+## Copy an agent between live and the sandbox
+
+Build an agent in the sandbox, then copy it to live when it's ready. Or copy a live agent into the sandbox to try a change.
+
+1. Open the agent's menu on the **Agents** page and choose **Copy to sandbox** (in live) or **Copy to live** (in the sandbox).
+2. Choose where it goes: over an agent on the other side, or **A new agent**. The agent it was copied to or from before, or one with the same name, is marked **Matched**.
+3. Click **Copy**.
+
+A copy brings the agent's instructions, AI settings, look, lead capture, taught answers and knowledge. Knowledge sources come with their learned pages, so nothing is crawled again. MCP tools and groups are matched by name; any the other side doesn't have are listed so you can connect them there.
+
+Workflows, journeys, widgets, channels, conversations and Jira or Shopify settings stay where they are. An agent you copy over keeps its name and install code, so its widget carries on working.
+
+### Undo a copy
+
+A copy over an existing agent can be undone for 30 days. Click **Undo** right after copying, or open **Copy to sandbox** or **Copy to live** on that agent later and click **Undo that copy**. The agent goes back to how it was before the copy.
+
+## Members, reset and delete
+
+From your live workspace, open the menu beside **Sandbox** at the top of the dashboard:
+
+- **Members** adds or removes seats.
+- **Reset data** deletes its conversations, customers and tickets. Agents, knowledge and settings stay.
+- **Delete sandbox** deletes everything in it for good.
+
+Reset and delete ask you to type the sandbox's name.
+
+## If the add-on ends
+
+When your plan no longer has the add-on, the sandbox is paused: its widget and AI stop, nobody can switch in, and anyone inside goes back to live. It's deleted 30 days later, and we email you a week before. Add the add-on again before then and it carries on as it was.
+
+## From the command line
+
+```bash
+chattermate billing change-addons --sandbox on
+chattermate sandbox create --name Staging --member sam@acme.com
+chattermate sandbox switch        # the commands after this work in the sandbox
+chattermate sandbox back
+```
+
+Switching needs `chattermate login`: a personal access token belongs to one workspace. Make a token while you're in the sandbox for scripts and the [MCP server](/features/mcp-server) there. See [CLI](/features/cli).
